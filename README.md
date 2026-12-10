@@ -33,7 +33,7 @@ tests/testthat/         testes (Rscript -e 'testthat::test_dir("tests/testthat")
 ```
 
 ## O que não é R
-- A saída: HTML, e o CSS/JS do Bootstrap, DataTables e Plotly, empacotados pelos pacotes R em `_site/lib/`.
+- A saída: HTML, e o CSS/JS do Bootstrap, DataTables e Plotly, empacotados pelos pacotes R em `docs/lib/`.
 - Um bloco de CSS dentro de `R/site_componentes.R` (`bs_add_rules`), escrito como string R.
 - Os CSVs de `data/manual/` (dados, não código) e este README.
 
