@@ -15,8 +15,8 @@ config <- list(
   # Período das abas de produção (anos inclusive). NULL = sem filtro.
   periodo = list(inicio = 2021, fim = 2028),
   # Domínio próprio para o GitHub Pages (ex.: subdomínio do IFRJ). NULL = endereço padrão
-  # <usuario>.github.io/<repositorio>. Se preenchido, build.R grava docs/CNAME; o DNS do
-  # domínio precisa de um registro CNAME apontando para felipereisifrj.github.io.
+  # ppgctis.github.io/ObservatorioPPGCTIS. Se preenchido, build.R grava docs/CNAME; o DNS do
+  # domínio precisa de um registro CNAME apontando para ppgctis.github.io.
   dominio = NULL,
   # CV sem atualização há mais de N dias recebe alerta.
   dias_cv_desatualizado = 180,
