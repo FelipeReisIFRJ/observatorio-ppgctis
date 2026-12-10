@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>body{background-color:white;}</style>
+<script src="lib/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<link href="lib/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet" />
+<script src="lib/bootstrap-5.3.1/bootstrap.bundle.min.js"></script>
+<script src="lib/bs3compat-0.6.1/transition.js"></script>
+<script src="lib/bs3compat-0.6.1/tabs.js"></script>
+<script src="lib/bs3compat-0.6.1/bs3compat.js"></script>
+<link href="lib/htmltools-fill-0.5.7/fill.css" rel="stylesheet" />
+<script src="lib/bslib-component-js-0.6.1/components.min.js"></script>
+<script src="lib/bslib-component-js-0.6.1/web-components.min.js" type="module"></script>
+<link href="lib/bslib-component-css-0.6.1/bslib-component-css.min.css" rel="stylesheet" />
+<script src="lib/bslib-tag-require-0.6.1/tag-require.js"></script>
+  <title>Links | Observatório PPGCTIS</title>
+  <meta name="claude:search" content="Observatório de programa de pós-graduação com indicadores extraídos do Currículo Lattes dos docentes. Menus levam a tabelas pesquisáveis de produção bibliográfica e técnica, orientações, bancas, projetos e status de atualização dos currículos. Visual institucional verde e preto com faixa de logotipos, cards de indicadores e gráfico de produção por ano, como um painel de pós-graduação."/>
+  <link rel="icon" type="image/png" href="img/logo_programa.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
+</head>
+<body>
+  <div class="faixa-inst">
+    <div class="container-xxl d-flex align-items-center justify-content-between py-2 gap-3">
+      <a class="marca" href="index.html">
+        <img src="img/logo_programa.png" alt="Logotipo do PPGCTIS"/>
+        <div>
+          <div class="sigla">
+            Observatório 
+            PPGCTIS
+          </div>
+          <div class="nome d-none d-md-block">Programa de Pós-Graduação em Ciência, Tecnologia e Inovação em Saúde</div>
+        </div>
+      </a>
+      <a class="inst" href="https://www.ifrj.edu.br/" target="_blank" rel="noopener">
+        <img src="img/logo_instituicao.png" alt="Instituto Federal do Rio de Janeiro"/>
+      </a>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-dark menu-obs sticky-top py-0">
+    <div class="container-xxl">
+      <button class="navbar-toggler my-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link " href="index.html">Início</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programa</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="programa.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#missao-visao-e-valores">Missão, visão e valores</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#dados-basicos-do-programa">Dados básicos do programa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#area-de-concentracao">Área de concentração</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#linhas-de-pesquisa">Linhas de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#projetos-de-pesquisa">Projetos de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#agendas-de-pesquisa">Agendas de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#financiadores">Financiadores</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#infraestrutura">Infraestrutura</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#laboratorios-de-pesquisa">Laboratórios de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#cursos">Cursos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#estrutura-curricular">Estrutura curricular</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#itinerario-formativo">Itinerário formativo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#orientacao-e-corpo-docente">Orientação e corpo docente</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#processo-seletivo-para-ingresso">Processo seletivo para ingresso</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#bolsas-de-estudo">Bolsas de estudo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#calendarios">Calendários</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#turmas">Turmas</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#convenios-institucionais">Convênios institucionais</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#cooperacao-entre-instituicoes">Cooperação entre instituições</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#internacionalizacao">Internacionalização</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#metas-do-programa">Metas do programa</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pessoas</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="pessoas.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#secretaria">Secretaria</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#coordenacao">Coordenação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#docentes">Docentes</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#pos-doutorandos">Pós-doutorandos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#discentes">Discentes</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#egressos">Egressos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#encerrados">Encerrados</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#bacharelado">Bacharelado</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#grupos-de-pesquisa">Grupos de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#participantes-externos">Participantes externos</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Dissertações</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="dissertacoes.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#dissertacoes">Dissertações</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#bancas-examinadoras">Bancas examinadoras</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bibliográfica</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="bibliografica.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#artigo-em-jornal-ou-revista">Artigo em jornal ou revista</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#artigo-em-periodico">Artigo em periódico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#livro">Livro</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#partitura">Partitura</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#trabalho-em-anais">Trabalho em anais</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#traducao">Tradução</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#outro">Outro</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Técnica</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="tecnica.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#apresentacao-de-trabalho">Apresentação de trabalho</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#cartas-mapas-ou-similares">Cartas, mapas ou similares</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#curso-de-curta-duracao">Curso de curta duração</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-aplicativo">Desenvolvimento de aplicativo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-material-didatico-e-instrucional">Desenvolvimento de material didático e instrucional</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-produto">Desenvolvimento de produto</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-tecnica">Desenvolvimento de técnica</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#editoria">Editoria</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#manutencao-de-obra-artistica">Manutenção de obra artística</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#maquete">Maquete</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#organizacao-de-evento">Organização de evento</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#patente">Patente</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#programa-de-radio-ou-tv">Programa de rádio ou TV</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#relatorio-de-pesquisa">Relatório de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#servico-tecnico">Serviço técnico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#outro">Outro</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Atuação</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="atuacao.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#iniciacao-cientifica">
+                  Iniciação científica
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#tcc-de-graduacao">
+                  TCC de graduação
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#orientacoes-em-outros-programas">
+                  Orientações em outros programas
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#outras-orientacoes">
+                  Outras orientações
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#projetos-de-extensao">
+                  Projetos de extensão
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#projetos-de-desenvolvimento-tecnologico">
+                  Projetos de desenvolvimento tecnológico
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#participacao-em-eventos">
+                  Participação em eventos
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#comissoes-julgadoras">
+                  Comissões julgadoras
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#revisao-de-periodicos">
+                  Revisão de periódicos
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#corpo-editorial">
+                  Corpo editorial
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#comites-de-assessoramento">
+                  Comitês de assessoramento
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#revisao-de-projetos-de-fomento">
+                  Revisão de projetos de fomento
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#atuacao-profissional">
+                  Atuação profissional
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#formacao-complementar">
+                  Formação complementar
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#areas-de-atuacao">
+                  Áreas de atuação
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#idiomas">
+                  Idiomas
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#outras-informacoes">
+                  Outras informações
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Destaques</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="destaques.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#egressos-de-destaque">Egressos de destaque</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-engajamento">Produção: Engajamento</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-citacoes">Produção: Citações</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-prestigio-do-periodico">Produção: Prestígio do periódico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#premios">Prêmios</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#representatividade">Representatividade</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#divulgacao-cientifica">Divulgação científica</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Impactos</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="impactos.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-educacional">Impacto educacional</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-cientifico">Impacto científico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-tecnologico-economico">Impacto tecnológico/econômico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-sociocultural">Impacto sociocultural</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#acoes-durante-a-pandemia">Ações durante a pandemia</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Autoavaliação</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="autoavaliacao.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#politica-de-autoavaliacao">Política de autoavaliação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#instrumentos-de-autoavaliacao">Instrumentos de autoavaliação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#relatorios-anuais-de-autoavaliacao">Relatórios anuais de autoavaliação</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Links</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="links.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="links.html#links">Links</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link " href="atualizacao.html" title="Atualização" aria-label="Atualização">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M142.9 142.9c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5c0 0 0 0 0 0H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5c7.7-21.8 20.2-42.3 37.8-59.8zM16 312v7.6 .7V440c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l41.6-41.6c87.6 86.5 228.7 86.2 315.8-1c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.2 62.2-162.7 62.5-225.3 1L185 329c6.9-6.9 8.9-17.2 5.2-26.2s-12.5-14.8-22.2-14.8H48.4h-.7H40c-13.3 0-24 10.7-24 24z"/></svg>
+              <span class="ms-1 d-lg-none d-xxl-inline">Atualização</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="downloads.html" title="Downloads" aria-label="Downloads">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+              <span class="ms-1 d-lg-none d-xxl-inline">Downloads</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-xxl py-4">
+    <div class="hero d-flex align-items-center gap-3">
+      <div class="icone-pag"><svg aria-hidden="true" role="img" viewBox="0 0 640 512" style="height:1em;width:1.25em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg></div>
+      <div>
+        <h1>Links</h1>
+        <p>Endereços úteis do programa e das bases de dados.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="card indice p-2">
+          <div class="small text-uppercase text-body-secondary fw-semibold px-2 pt-1 pb-2">Nesta página</div>
+          <a href="#links">
+            <span>Links</span>
+            <span class="badge rounded-pill text-bg-primary">4</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5" id="links">
+          <div class="card-header">
+            <span>Links</span>
+            <span class="badge text-bg-light fw-normal">4 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div class="list-group mb-2">
+              <a class="list-group-item list-group-item-action d-flex gap-3 align-items-start" href="https://sites.google.com/ifrj.edu.br/ppgctisifrj" target="_blank" rel="noopener">
+                <span class="text-success"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg></span>
+                <div>
+                  <strong>Site do PPGCTIS (Google Sites)</strong>
+                  <div class="small text-muted">Site institucional do programa: editais, documentos e autoavaliação.</div>
+                </div>
+              </a>
+              <a class="list-group-item list-group-item-action d-flex gap-3 align-items-start" href="https://www.ifrj.edu.br" target="_blank" rel="noopener">
+                <span class="text-success"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg></span>
+                <div>
+                  <strong>IFRJ</strong>
+                  <div class="small text-muted">Portal do Instituto Federal do Rio de Janeiro.</div>
+                </div>
+              </a>
+              <a class="list-group-item list-group-item-action d-flex gap-3 align-items-start" href="https://sucupira.capes.gov.br" target="_blank" rel="noopener">
+                <span class="text-success"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg></span>
+                <div>
+                  <strong>Plataforma Sucupira (CAPES)</strong>
+                  <div class="small text-muted">Dados oficiais dos programas de pós-graduação.</div>
+                </div>
+              </a>
+              <a class="list-group-item list-group-item-action d-flex gap-3 align-items-start" href="https://lattes.cnpq.br" target="_blank" rel="noopener">
+                <span class="text-success"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg></span>
+                <div>
+                  <strong>Plataforma Lattes (CNPq)</strong>
+                  <div class="small text-muted">Currículos dos docentes usados nos indicadores deste site.</div>
+                </div>
+              </a>
+            </div>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Coordenação do programa (preenchimento manual).
+            </div>
+          </div>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+      </div>
+    </div>
+    <footer class="rodape border-top mt-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <img class="ppg" src="img/logo_programa.png" alt="Logotipo do PPGCTIS"/>
+          <img src="img/logo_instituicao.png" alt="Logotipo do IFRJ"/>
+          <span class="ms-2">
+            PPGCTIS
+             · 
+            Instituto Federal do Rio de Janeiro (IFRJ)
+          </span>
+        </div>
+        <span>Dados do Currículo Lattes (CNPq), gerados em 10/12/2026. Confira sempre na fonte.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
