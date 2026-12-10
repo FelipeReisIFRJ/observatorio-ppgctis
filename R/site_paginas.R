@@ -75,10 +75,28 @@ r_docentes <- function(dados) {
 
 r_linhas <- function(dados) {
   arq <- file.path(dados$config$pastas$manual, "linhas_pesquisa.csv")
-  if (file.exists(arq)) return(sec_manual("linhas_pesquisa", "Projeto Pedagógico do Curso (PPC)")(dados))
-  r_tabela(dados$linhas_pesquisa, c("linha", "objetivos", "docente"), c("Linha", "Objetivos", "Docente"),
+  if (!file.exists(arq))
+    return(r_tabela(dados$linhas_pesquisa, c("linha", "objetivos", "docente"), c("Linha", "Objetivos", "Docente"),
            "Linhas declaradas no Lattes de cada docente.",
-           nota = aviso("Estas são as linhas <b>de cada docente</b>, não as linhas oficiais do programa. Para mostrar as oficiais, crie <code>data/manual/linhas_pesquisa.csv</code>.", "warning", "triangle-exclamation"))
+           nota = aviso("Estas são as linhas <b>de cada docente</b>, não as linhas oficiais do programa. Para mostrar as oficiais, crie <code>data/manual/linhas_pesquisa.csv</code>.", "warning", "triangle-exclamation")))
+  lp <- utils::read.csv(arq, encoding = "UTF-8", check.names = FALSE)
+  linhas <- unique(lp[["Linha"]])
+  cartoes <- lapply(seq_along(linhas), function(i) {
+    sub <- lp[lp[["Linha"]] == linhas[i], , drop = FALSE]
+    bslib::card(class = "linha-pesquisa",
+      bslib::card_header(tags$span(class = "text-muted me-2", paste0("Linha ", i)), tags$strong(linhas[i])),
+      bslib::card_body(
+        tags$p(sub[["Descrição da linha"]][1]),
+        tags$h6(class = "mt-2", sprintf("Projetos associados (%d)", nrow(sub))),
+        tags$ul(class = "list-unstyled mb-0", lapply(seq_len(nrow(sub)), function(j) tags$li(class = "mb-3",
+          tags$strong(sub[["Projeto associado"]][j]),
+          tags$div(class = "small", sub[["Descrição do projeto"]][j]),
+          tags$div(class = "small text-muted mt-1", icone("users"), " ",
+                   gsub(";\\s*", ", ", sub[["Docentes"]][j])))))))
+  })
+  list(conteudo = tagList(bslib::layout_columns(col_widths = bslib::breakpoints(sm = 12, lg = 6), !!!cartoes),
+                          fonte("Projeto Pedagógico do Curso (PPC) e proposta enviada à CAPES (APCN) (preenchimento manual).")),
+       n = length(linhas))
 }
 
 r_projetos <- function(natureza_rx) function(dados) {
@@ -234,10 +252,9 @@ definir_paginas <- function() {
       secao("Impacto sociocultural", M("impacto_sociocultural", "Relatórios do programa")),
       secao("Ações durante a pandemia", M("acoes_pandemia", "Relatórios do programa")))),
     list(arquivo = "autoavaliacao.html", titulo = "Autoavaliação", icone = "clipboard-check",
-         descricao = "Ciclos de autoavaliação e relatórios.", secoes = list(
+         descricao = "Política de autoavaliação e relatórios anuais.", secoes = list(
       secao("Política de autoavaliação", M("autoavaliacao_politica", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
-      secao("2025-2028", M("autoavaliacao_2025_2028", "Coleta CAPES e instrumentos de autoavaliação")),
-      secao("2021-2024", M("autoavaliacao_2021_2024", "Coleta CAPES e instrumentos de autoavaliação")))),
+      secao("Relatórios anuais de autoavaliação", M("autoavaliacao_relatorios", "Relatórios anuais de autoavaliação do programa")))),
     list(arquivo = "atualizacao.html", titulo = "Atualização", icone = "rotate", sem_menu = TRUE,
          descricao = "Status dos currículos, completude e cobertura do Lattes.", secoes = list(
       secao("Status dos currículos", r_status),
