@@ -289,7 +289,9 @@ definir_paginas <- function() {
       secao("Cobertura das seções do Lattes", r_cobertura),
       secao("Como atualizar", r_procedimento))),
     list(arquivo = "downloads.html", titulo = "Downloads", icone = "download", sem_menu = TRUE,
-         descricao = "Dados extraídos em CSV.", secoes = list(secao("Arquivos", r_downloads)))
+         descricao = "Materiais do programa e dados extraídos em CSV.", secoes = list(
+      secao("Materiais", r_links("materiais", "Coordenação do programa")),
+      secao("Dados em CSV", r_downloads)))
   )
 }
 
