@@ -27,7 +27,7 @@ R/classificacao.R       seção do Lattes -> aba do site; deduplicação; cobert
 R/preparar_dados.R      tabelas finais + CSVs
 R/site_componentes.R    tema bslib, navbar, cards, tabelas
 R/site_paginas.R        estrutura do menu e de cada seção
-R/site_render.R         gera _site/*.html
+R/site_render.R         gera docs/*.html
 data/manual/            CSVs das seções sem fonte no Lattes
 tests/testthat/         testes (Rscript -e 'testthat::test_dir("tests/testthat")')
 ```
