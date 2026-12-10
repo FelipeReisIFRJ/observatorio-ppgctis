@@ -99,6 +99,23 @@ r_linhas <- function(dados) {
        n = length(linhas))
 }
 
+# Lista de links mantida em data/manual/<id>.csv (colunas Instrumento, Link, Descrição).
+r_links <- function(id, origem) function(dados) {
+  arq <- file.path(dados$config$pastas$manual, paste0(id, ".csv"))
+  if (!file.exists(arq)) return(sec_manual(id, origem)(dados))
+  df <- utils::read.csv(arq, encoding = "UTF-8", check.names = FALSE)
+  df <- df[grepl("^https://", df[["Link"]]), , drop = FALSE]
+  if (!nrow(df)) return(sec_manual(id, origem)(dados))
+  itens <- lapply(seq_len(nrow(df)), function(i)
+    tags$a(class = "list-group-item list-group-item-action d-flex gap-3 align-items-start",
+           href = df[["Link"]][i], target = "_blank", rel = "noopener",
+           span(class = "text-success", icone("arrow-up-right-from-square")),
+           div(tags$strong(df[["Instrumento"]][i]),
+               if (nzchar(df[["Descrição"]][i] %||% "")) div(class = "small text-muted", df[["Descrição"]][i]))))
+  list(conteudo = tagList(div(class = "list-group mb-2", itens), fonte(paste(origem, "(preenchimento manual)."))),
+       n = nrow(df))
+}
+
 r_projetos <- function(natureza_rx) function(dados) {
   pj <- dados$projetos
   if (nrow(pj)) {
@@ -254,6 +271,7 @@ definir_paginas <- function() {
     list(arquivo = "autoavaliacao.html", titulo = "Autoavaliação", icone = "clipboard-check",
          descricao = "Política de autoavaliação e relatórios anuais.", secoes = list(
       secao("Política de autoavaliação", M("autoavaliacao_politica", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Instrumentos de autoavaliação", r_links("autoavaliacao_instrumentos", "Coordenação do programa")),
       secao("Relatórios anuais de autoavaliação", M("autoavaliacao_relatorios", "Relatórios anuais de autoavaliação do programa")))),
     list(arquivo = "atualizacao.html", titulo = "Atualização", icone = "rotate", sem_menu = TRUE,
          descricao = "Status dos currículos, completude e cobertura do Lattes.", secoes = list(
