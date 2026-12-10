@@ -46,4 +46,10 @@ do repositório (`.gitignore`): eles trazem endereço, telefone e data de nascim
 3. `git add -A && git commit -m "Atualiza dados do Lattes" && git push`
 4. Primeira vez: no GitHub, *Settings > Pages > Build and deployment*: *Deploy from a branch*, branch `main`, pasta `/docs`.
 
+### Endereço sem o nome de usuário
+Por padrão o endereço é `https://felipereisifrj.github.io/observatorio-ppgctis/`. Para usar um domínio próprio
+(ex.: um subdomínio do IFRJ), preencha `dominio` em `config.R`, rode `build.R` (gera `docs/CNAME`) e peça ao
+responsável pelo DNS um registro **CNAME** do domínio apontando para `felipereisifrj.github.io`. Depois, em
+*Settings > Pages > Custom domain*, informe o mesmo domínio e marque *Enforce HTTPS*.
+
 Os testes que usam PDFs reais são pulados quando os PDFs não estão presentes (ex.: num clone novo).

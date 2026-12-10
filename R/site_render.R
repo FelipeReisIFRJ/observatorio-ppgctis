@@ -78,6 +78,8 @@ render_site <- function(dados, paginas = definir_paginas()) {
     htmltools::save_html(pg, file.path(saida, arquivo), libdir = "lib")
   }
   writeLines("", file.path(saida, ".nojekyll"))  # GitHub Pages: servir os arquivos como estão
+  cname <- file.path(saida, "CNAME")
+  if (!is.null(cfg$dominio) && nzchar(cfg$dominio)) writeLines(cfg$dominio, cname) else unlink(cname)
   salvar("index.html", "Início", render_inicio(paginas, dados))
   for (pg in paginas) salvar(pg$arquivo, pg$titulo, render_pagina_secoes(pg, dados))
   invisible(file.path(saida, c("index.html", vapply(paginas, `[[`, "", "arquivo"))))
