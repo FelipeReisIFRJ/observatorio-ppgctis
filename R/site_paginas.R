@@ -273,8 +273,8 @@ definir_paginas <- function() {
     list(arquivo = "autoavaliacao.html", titulo = "Autoavaliação", icone = "clipboard-check",
          descricao = "Política de autoavaliação e relatórios anuais.", secoes = list(
       secao("Política de autoavaliação", M("autoavaliacao_politica", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
-      secao("Instrumentos de autoavaliação", r_links("autoavaliacao_instrumentos", "Coordenação do programa")),
-      secao("Relatórios anuais de autoavaliação", M("autoavaliacao_relatorios", "Relatórios anuais de autoavaliação do programa")))),
+      secao("Instrumentos de autoavaliação", r_links("links", "Coordenação do programa", "Autoavaliação")),
+      secao("Relatórios anuais de autoavaliação", r_links("autoavaliacao_relatorios", "Coordenação do programa")))),
     list(arquivo = "links.html", titulo = "Links", icone = "link",
          descricao = "Sites institucionais, formulários, autoavaliação e redes sociais.", secoes = list(
       secao("Sites institucionais", r_links("links", "Coordenação do programa", "Sites institucionais")),
