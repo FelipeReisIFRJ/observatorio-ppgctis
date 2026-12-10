@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>body{background-color:white;}</style>
+<script src="lib/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<link href="lib/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet" />
+<script src="lib/bootstrap-5.3.1/bootstrap.bundle.min.js"></script>
+<script src="lib/bs3compat-0.6.1/transition.js"></script>
+<script src="lib/bs3compat-0.6.1/tabs.js"></script>
+<script src="lib/bs3compat-0.6.1/bs3compat.js"></script>
+<script src="lib/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="lib/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="lib/datatables-binding-0.31/datatables.js"></script>
+<link href="lib/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="lib/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="lib/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="lib/jszip-1.13.6/jszip.min.js"></script>
+<link href="lib/dt-ext-buttons-1.13.6/css/buttons.dataTables.min.css" rel="stylesheet" />
+<script src="lib/dt-ext-buttons-1.13.6/js/dataTables.buttons.min.js"></script>
+<script src="lib/dt-ext-buttons-1.13.6/js/buttons.html5.min.js"></script>
+<script src="lib/dt-ext-buttons-1.13.6/js/buttons.colVis.min.js"></script>
+<script src="lib/dt-ext-buttons-1.13.6/js/buttons.print.min.js"></script>
+<link href="lib/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet" />
+<script src="lib/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+<link href="lib/htmltools-fill-0.5.7/fill.css" rel="stylesheet" />
+<script src="lib/bslib-component-js-0.6.1/components.min.js"></script>
+<script src="lib/bslib-component-js-0.6.1/web-components.min.js" type="module"></script>
+<link href="lib/bslib-component-css-0.6.1/bslib-component-css.min.css" rel="stylesheet" />
+<script src="lib/bslib-tag-require-0.6.1/tag-require.js"></script>
+  <title>Atuação docente | Observatório PPGCTIS</title>
+  <meta name="claude:search" content="Observatório de programa de pós-graduação com indicadores extraídos do Currículo Lattes dos docentes. Menus levam a tabelas pesquisáveis de produção bibliográfica e técnica, orientações, bancas, projetos e status de atualização dos currículos. Visual institucional verde e preto com faixa de logotipos, cards de indicadores e gráfico de produção por ano, como um painel de pós-graduação."/>
+  <link rel="icon" type="image/png" href="img/logo_programa.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
+</head>
+<body>
+  <div class="faixa-inst">
+    <div class="container-xxl d-flex align-items-center justify-content-between py-2 gap-3">
+      <a class="marca" href="index.html">
+        <img src="img/logo_programa.png" alt="Logotipo do PPGCTIS"/>
+        <div>
+          <div class="sigla">
+            Observatório 
+            PPGCTIS
+          </div>
+          <div class="nome d-none d-md-block">Programa de Pós-Graduação em Ciência, Tecnologia e Inovação em Saúde</div>
+        </div>
+      </a>
+      <a class="inst" href="https://www.ifrj.edu.br/" target="_blank" rel="noopener">
+        <img src="img/logo_instituicao.png" alt="Instituto Federal do Rio de Janeiro"/>
+      </a>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-dark menu-obs sticky-top py-0">
+    <div class="container-xxl">
+      <button class="navbar-toggler my-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link " href="index.html">Início</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programa</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="programa.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#area-de-avaliacao">Área de avaliação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#area-de-concentracao">Área de concentração</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#linhas-de-pesquisa">Linhas de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#projetos-de-pesquisa">Projetos de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#agendas-de-pesquisa">Agendas de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#financiadores">Financiadores</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#infraestrutura">Infraestrutura</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#laboratorios-de-pesquisa">Laboratórios de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#cursos">Cursos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#estrutura-curricular">Estrutura curricular</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#processo-seletivo-para-ingresso">Processo seletivo para ingresso</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#bolsas-de-estudo">Bolsas de estudo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#calendarios">Calendários</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#turmas">Turmas</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#convenios-institucionais">Convênios institucionais</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#cooperacao-entre-instituicoes">Cooperação entre instituições</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#internacionalizacao">Internacionalização</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pessoas</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="pessoas.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#secretaria">Secretaria</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#coordenacao">Coordenação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#docentes">Docentes</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#pos-doutorandos">Pós-doutorandos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#discentes">Discentes</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#egressos">Egressos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#encerrados">Encerrados</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#bacharelado">Bacharelado</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#grupos-de-pesquisa">Grupos de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#participantes-externos">Participantes externos</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Teses e dissertações</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="dissertacoes.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#bancas-examinadoras">Bancas examinadoras</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#teses">Teses</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#dissertacoes">Dissertações</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bibliográfica</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="bibliografica.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#artigo-em-jornal-ou-revista">Artigo em jornal ou revista</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#artigo-em-periodico">Artigo em periódico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#livro">Livro</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#partitura">Partitura</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#trabalho-em-anais">Trabalho em anais</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#traducao">Tradução</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#outro">Outro</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Técnica</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="tecnica.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#apresentacao-de-trabalho">Apresentação de trabalho</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#cartas-mapas-ou-similares">Cartas, mapas ou similares</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#curso-de-curta-duracao">Curso de curta duração</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-aplicativo">Desenvolvimento de aplicativo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-material-didatico-e-instrucional">Desenvolvimento de material didático e instrucional</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-produto">Desenvolvimento de produto</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-tecnica">Desenvolvimento de técnica</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#editoria">Editoria</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#manutencao-de-obra-artistica">Manutenção de obra artística</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#maquete">Maquete</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#organizacao-de-evento">Organização de evento</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#patente">Patente</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#programa-de-radio-ou-tv">Programa de rádio ou TV</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#relatorio-de-pesquisa">Relatório de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#servico-tecnico">Serviço técnico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#outro">Outro</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Atuação</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="atuacao.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#iniciacao-cientifica">
+                  Iniciação científica
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#tcc-de-graduacao">
+                  TCC de graduação
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#orientacoes-em-outros-programas">
+                  Orientações em outros programas
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#projetos-de-extensao">
+                  Projetos de extensão
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#projetos-de-desenvolvimento-tecnologico">
+                  Projetos de desenvolvimento tecnológico
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#participacao-em-eventos">
+                  Participação em eventos
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#comissoes-julgadoras">
+                  Comissões julgadoras
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#revisao-de-periodicos">
+                  Revisão de periódicos
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#corpo-editorial">
+                  Corpo editorial
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#atuacao-profissional">
+                  Atuação profissional
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#formacao-complementar">
+                  Formação complementar
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#areas-de-atuacao">
+                  Áreas de atuação
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#idiomas">
+                  Idiomas
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#outras-informacoes">
+                  Outras informações
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Destaques</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="destaques.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#egressos-de-destaque">Egressos de destaque</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-engajamento">Produção: Engajamento</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-citacoes">Produção: Citações</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-prestigio-do-periodico">Produção: Prestígio do periódico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#premios">Prêmios</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#premio-capes-de-tese">Prêmio CAPES de Tese</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#representatividade">Representatividade</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#divulgacao-cientifica">Divulgação científica</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Impactos</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="impactos.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-educacional">Impacto educacional</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-cientifico">Impacto científico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-tecnologico-economico">Impacto tecnológico/econômico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-sociocultural">Impacto sociocultural</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#acoes-durante-a-pandemia">Ações durante a pandemia</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Autoavaliação</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="autoavaliacao.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#2025-2028">2025-2028</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#2021-2024">2021-2024</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link " href="atualizacao.html" title="Atualização" aria-label="Atualização">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M142.9 142.9c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5c0 0 0 0 0 0H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5c7.7-21.8 20.2-42.3 37.8-59.8zM16 312v7.6 .7V440c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l41.6-41.6c87.6 86.5 228.7 86.2 315.8-1c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.2 62.2-162.7 62.5-225.3 1L185 329c6.9-6.9 8.9-17.2 5.2-26.2s-12.5-14.8-22.2-14.8H48.4h-.7H40c-13.3 0-24 10.7-24 24z"/></svg>
+              <span class="ms-1 d-lg-none d-xxl-inline">Atualização</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="downloads.html" title="Downloads" aria-label="Downloads">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+              <span class="ms-1 d-lg-none d-xxl-inline">Downloads</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-xxl py-4">
+    <div class="hero d-flex align-items-center gap-3">
+      <div class="icone-pag"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></svg></div>
+      <div>
+        <h1>Atuação docente</h1>
+        <p>Itens do Lattes que o template original não mostra.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="card indice p-2">
+          <div class="small text-uppercase text-body-secondary fw-semibold px-2 pt-1 pb-2">Nesta página</div>
+          <a href="#iniciacao-cientifica">
+            <span>Iniciação científica</span>
+            <span class="badge rounded-pill text-bg-primary">37</span>
+          </a>
+          <a href="#tcc-de-graduacao">
+            <span>TCC de graduação</span>
+            <span class="badge rounded-pill text-bg-primary">44</span>
+          </a>
+          <a href="#orientacoes-em-outros-programas">
+            <span>Orientações em outros programas</span>
+            <span class="badge rounded-pill text-bg-primary">11</span>
+          </a>
+          <a href="#projetos-de-extensao">
+            <span>Projetos de extensão</span>
+            <span class="badge rounded-pill text-bg-primary">8</span>
+          </a>
+          <a href="#projetos-de-desenvolvimento-tecnologico">
+            <span>Projetos de desenvolvimento tecnológico</span>
+            <span class="badge rounded-pill text-bg-primary">1</span>
+          </a>
+          <a href="#participacao-em-eventos">
+            <span>Participação em eventos</span>
+            <span class="badge rounded-pill text-bg-primary">62</span>
+          </a>
+          <a href="#comissoes-julgadoras">
+            <span>Comissões julgadoras</span>
+            <span class="badge rounded-pill text-bg-primary">6</span>
+          </a>
+          <a href="#revisao-de-periodicos">
+            <span>Revisão de periódicos</span>
+            <span class="badge rounded-pill text-bg-primary">11</span>
+          </a>
+          <a href="#corpo-editorial">
+            <span>Corpo editorial</span>
+            <span class="badge rounded-pill text-bg-primary">2</span>
+          </a>
+          <a href="#atuacao-profissional">
+            <span>Atuação profissional</span>
+            <span class="badge rounded-pill text-bg-primary">24</span>
+          </a>
+          <a href="#formacao-complementar">
+            <span>Formação complementar</span>
+            <span class="badge rounded-pill text-bg-primary">7</span>
+          </a>
+          <a href="#areas-de-atuacao">
+            <span>Áreas de atuação</span>
+            <span class="badge rounded-pill text-bg-primary">4</span>
+          </a>
+          <a href="#idiomas">
+            <span>Idiomas</span>
+            <span class="badge rounded-pill text-bg-primary">5</span>
+          </a>
+          <a href="#outras-informacoes">
+            <span>Outras informações</span>
+            <span class="badge rounded-pill text-bg-primary">3</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="iniciacao-cientifica">
+          <div class="card-header">
+            <span>
+              Iniciação científica
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">37 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-667faa662671382ab43c" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-667faa662671382ab43c">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2023,2023,2023,2022,2022,2022,2022,2021,2020,2020,2020,2020,2019,2019,2019,2019,2018,2018,2017,2017,2017,2016,2016,2016,2016,2016,2016,2016,2016,2016,2016,2015,2015,2015,2012,2011,2006],["Samantha Souza Silva","Alexia Barreto","Carol Favrat","Lorrane Alves da Silva Mendes","Anne Louise","Gabriela de Assis Neves","Matheus Bartholazzi Lugão de Carvalho","Amanda Dutra da Silva Ranzatto","Kesia Periard","Andresa Aguiar","Juliana Rezende","Kesia Periard","Larissa Oliveira Soares","Iêda Cristina Valença Da Cruz","Diogo Mota","Thaissa Rodrigues Coutinho","Thayná Caetano","Carolina Andrade","Gabriela Andrade","Natália Nascimento","Julia Rodrigues","Jéssica Cordeiro Rodrigues","Marilena Bezerra Martins","Marcela Nobrega","Pâmela Martin Bandeira","Anna Carolina da Silva Chaves","Juliana Valentim","Jéssica de Souza Venturine","Marcella de Souza Marins","Daiane Lopes dos Santos","Monique Rocha Peixoto dos Santos","Bruno Alexandre Mendes Cardoso","Raphaela Nunes de Lucena","Veronica de Barros e Silva Pereira","Jéssica Rodrigues","Raíza Cabral","Lucicler Rodrigues"],["Conhecimento, facilitadores e barreiras para a implementação do currículo em dor nos cursos de fisioterapia do Brasil","Identificação das condições musculoesqueléticas registradas no DATASUS","Identificação de Aplicativos para Dor disponíveis no Brasil","Ensino de soft skills na graduação de fisioterapia","Fatores preditores para dor no pós-operatório de artroplastia total de joelho","Uso da Inteligência Artificial na fisioterapia: Uma revisão de escopo","Utilização da Inteligência Artificial na área da Fisioterapia","Avaliação do Conhecimento e da Preferência das Escalas para medir a intensidade de dor por parte dos profissionais de saúde","Análise de Sentimentos de posts do Twitter sobre Dor Lombar","Crenças e Percepções Relacionadas às Causas sobre Dor ao Intercurso Sexual: Um Estudo Qualitativo","Estratégias de Educação em Neurociência da Dor para Crianças","Desenvolvimento de um Programa de Treinamento em Dor na Modalidade a Distância (TED-On)","A Efetividade da Meditação como Recurso no Tratamento da Dor Lombar Crônica Inespecífica: Uma Revisão Sistemática com Metanálise","Avaliação da Percepção da Felicidade, Bem-estar Subjetivo e Variáveis Sociodemográficas em Grupos de Estudantes Universitários: Um Estudo Transversal","Avaliação do Conhecimento e da Preferência das Escalas para medir a intensidade de dor por parte das pessoas com dor","Eficácia de um Programa de Treinamento em Dor na Modalidade a Distância (TED-On) no conhecimento e atitudes de fisioterapeutas","Avaliação do limiar de dor a pressão após estímulo com realidade virtual","Avaliação do limiar de pressão após a exposição de um protocolo de imagens aversivas","Avaliação da Prática Baseada em Evidência nos Cursos de Fisioterapia no Brasil","Avaliação do bem-estar subjetivo pré e pós a prática de um programa de afetos positivos","Avaliação do conhecimento da Prática Baseada em Evidências por alunos concluintes de fisioterapia","A Correlação entre a Capacidade para o Trabalho, Limitação Das Atividades e Restrição a Participação Social em Pessoas acometidas pela Hanseníase","Avaliação da Dor, Cinesiofobia e Catastrofização no Pré e Pós- Operatório Imediato de Artroplastia Total De Joelho","Avaliação da usabildade de uma ferramenta online para o auto-manejo da dor","Avaliação do Limiar de Dor a Pressão em Indivíduos com Dor Lombar Crônica após a Realização de uma Tarefa De Imagética","Avaliação do Processamento Emocional em Pessoas com Dor Musculoesquelética Crônica","Desenvolvimento de jogos de Tabuleiro para Educação em Dor","O Ensino sobre Dor nos Cursos de Fisioterapia do Brasil: Identificação e Análise dos Currículos","Propriedades Psicométicas da Versão Brasileira do Injustice Experience Questionnaire (Ieq-Port/Br)","Tradução e Adaptação Transcultural do Instrumento Injustice Experience Questionnaire para o Idioma Português (Brasil)","Tradução e Adaptação Transcultural para a Língua Portuguesa do Instrumento de Orientação para Avaliação do Paciente com Base no Modelo Biopsicossocial","Comparação do Reposicionamento da Cabeça em Jovens Assintomáticos e com Dor Cervical","Concordância entre o Teste de Contração Isométrica dos Músculos Profundos Cervicais com os Testes de Controle Motor","Julgamento de Lateralidade de Indivíduos com Dor Cervical Crônica","Qualidade de vida em pacientes com dor neuropatica provocada pela hanseníase","Representações Sociais em Hanseníase","Relação do encurtamento lombar com o encurtamento dos isquiostibiais"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"],["orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador"],["<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>"],["Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia"],["Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Universidade Estácio de Sá Palavras-chave: encurtamento muscular, Exame físico, Dor, Dor lombar"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Discente<\/th>\n      <th>Título<\/th>\n      <th>Orientador(a)<\/th>\n      <th>Papel<\/th>\n      <th>Situação<\/th>\n      <th>Curso<\/th>\n      <th>Instituição<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Discente","targets":1},{"name":"Título","targets":2},{"name":"Orientador(a)","targets":3},{"name":"Papel","targets":4},{"name":"Situação","targets":5},{"name":"Curso","targets":6},{"name":"Instituição","targets":7}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Orientações declaradas no Lattes dos docentes. Discentes cujo orientador não registrou a orientação não aparecem.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="tcc-de-graduacao">
+          <div class="card-header">
+            <span>
+              TCC de graduação
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">44 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-d7898dd1190faa849dc5" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-d7898dd1190faa849dc5">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2023,2023,2022,2022,2022,2022,2021,2020,2020,2020,2019,2019,2019,2019,2019,2018,2018,2018,2017,2016,2016,2016,2016,2016,2016,2016,2016,2015,2015,2015,2014,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004,2004],["Samantha Souza Silva","Alexia Barreto","Lorrane Alves da Silva Mendes","Anne Louise","Gabriela de Assis Neves","Matheus Bartholazzi Lugão de Carvalho","Raiany Pires dos Santos","Mayara Paiva","Juliana Rezende","Thayna Nunes","Larissa Oliveira Soares","Iêda Cristina Valença da Cruz","Thayná Caetano Alves Silva","Gabriela Andrade De Araujo","Kesia Periard","Carolina de Andrade Silva","Juliana Carvalho de Paiva Valentim","Monique Rocha Peixoto Dos Santos","Natalia Nascimento e Silva","Jéssica Cordeiro Rodrigues","Marilena Bezerra Martins","Pâmela Martin Bandeira","Anna Carolina da Silva Chaves","Jéssica de Souza Venturine","Julia Rodrigues Siqueira","Marcella de Souza Marins","Daiane Lopes dos Santos","Bruno Alexandre Mendes Cardoso","Raphaela Nunes de Lucena","Veronica de Barros E Silva Pereira","Desirée Alves dos Santos","Reginaldo Alvez Andrade","Maria Angélica Gonçalves de Lima","Ana Paula Fernandes Correia","Ricardo David S","Juliana Rosa da Silva","Renata de Souza Oliveira","Zaira Lucia Barbieri C","Rafael Schiebel Medeiros","Leandro Guimarães Coelho Baptista","Fabiana da Silva Rodrigues","Bruno Barbosa Ximenes","Luiz Henrique Areal de Souza","Odila da Silva Campos"],["Conhecimento, facilitadores e barreiras para a implementação do currículo em dor nos cursos de fisioterapia do Brasil","Identificação das condições musculoesqueléticas registradas no DATASUS","Ensino de soft skills na graduação de fisioterapia","Fatores preditores para dor no pós-operatório de artroplastia total de joelho","Uso da Inteligência Artificial na Fisioterapia: Uma análise bibliométrica","Utilização da Inteligência Artificial na área da Fisioterapia","Avaliação da Qualidade das Informações sobre dor lombar nos sites oficiais brasileiros","Correlação entre a Intensidade de Dor e a Injustiça Percebida em Pessoas com Dor Musculoesquelética","Estratégias de Educação em Neurociência da Dor para Crianças","Estudo qualitativo sobre as barreiras e facilitadores para a implementação da abordagem biopsicossocial de pessoas com dor crônica","A Efetividade da Meditação como Recurso no Tratamento da Dor Lombar Crônica Inespecífica: Uma Revisão Sistemática Com Metanálise","Avaliação da Percepção da Felicidade, Bem-Estar Subjetivo e Variáveis Sociodemográficas em Grupos de Estudantes Universitários: Um Estudo Transversal","Avaliação da Variabilidade da Frequência Cardíaca e do Limiar de Dor à Pressão em Indivíduos Saudáveis após Exposição da Tecnologia de Realidade Virtual","Desenvolvimento de uma Proposta de Currículo para o Ensino da Prática Baseada em Evidência nos Cursos de Saúde: Um Estudo Delphi","Desenvolvimento, Viabilidade e Usabilidade de um Programa de Treinamento em Dor na Modalidade a Distância (TED-On)","Avaliação da Dor após a Visualização de um Estímulo Emocional","Desenvolvimento de Um Jogo de Tabuleiro para Educação Em Dor","Tradução e Adaptação Transcultural para a Língua Portuguesa do Instrumento de Orientação para Avaliação do Paciente com Base no Modelo Biopsicossocial","Impacto da Prática de Um Programa de Afetos Positivos sobre o Bem- Estar Subjetivo e Ansiedade de Alunos Universitários: A Experiência Do Programa Viver Bem","A correlação entre a Capacidade para o Trabalho, Limitação das Atividades e Restrição à Participação Social em pessoas acometidas pela Hanseníase","Avaliação da Dor, Cinesiofobia e Catastrofização no Pré e Pós- Operatório Imediato de Artroplastia Total de Joelho","Avaliação do Limiar de Dor a Pressão em Indivíduos com Dor Lombar Crônica após a Realização de uma Tarefa de Imagética","Avaliação do Processamento Emocional em pessoas com Dor Musculoesquelética Crônica","O Ensino sobre Dor nos Cursos de Fisioterapia do Brasil: Identificação e Análise dos Currículos","Percepção e Conhecimento dos Conceitos da Prática Baseada em Evidência de Alunos do Curso De Fisioterapia: Um Estudo Transversal","Propriedades Psicométicas da Versão Brasileira do Injustice Experience Questionnaire (Ieq-Port/Br)","Tradução e Adaptação Transcultural do Instrumento Injustice Experience Questionnaire para o idioma Português (Brasil)","Comparação do Reposicionamento da Cabeça em Jovens Assintomáticos e com Dor Cervical","Concordância entre o Teste de Contração Isométrica dos Músculos Profundos Cervicais com os Testes de Controle Motor","Julgamento de Lateralidade de Indivíduos com Dor Cervical Crônica","Julgamento da Lateralidade em Pessoas com Comprometimento Sensitivo e Motor das Mãos provocado pela Hanseníase","A prevenção da síndrome do túnel do carpo através da abordagem fisioterapêutica","Abordagem Cinesioterapêutica na Lesão da Síndrome do Impacto no ombro de atletas de volei","Atuação fisioterapêutica no pós-cirúrgico da amputação transfemoral unilateral","Balassiano. Fratura diafisária do fêmur e fratura de patela: Um estudo de caso","Ginástica Laboral em pacientes com epicondilite lateral relacionada ao trabalho","Importância dos exercícios de proteção articular na reabilitação da entorse de tornozelo por supinação","Rodrigues. O método Bad Ragaz no tratamento das deformidades ocorridas em membros inferiores do portador de artrite reumatoide","O Tratamento Fisioterapêutico da Luxação Anterior da Articulação Glenoumeral","O tratamento fisioterapêutico da luxação recidivante da patela","O tratamento fisioterapêutico na condromalacia patelar","Reabilitação do amputado pós-cirúrgico de membro inferior transfemoral","Tratamento Cinesioterapêutico no pós-operatório de ligamento cruzado anterior","Tratamento fisioterapêutico no pós-operatório da síndrome do túnel do carpo"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"],["orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador","orientador"],["<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>"],["Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia","Fisioterapia"],["Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","IBMR","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá","Universidade Estácio de Sá"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Discente<\/th>\n      <th>Título<\/th>\n      <th>Orientador(a)<\/th>\n      <th>Papel<\/th>\n      <th>Situação<\/th>\n      <th>Curso<\/th>\n      <th>Instituição<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Discente","targets":1},{"name":"Título","targets":2},{"name":"Orientador(a)","targets":3},{"name":"Papel","targets":4},{"name":"Situação","targets":5},{"name":"Curso","targets":6},{"name":"Instituição","targets":7}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Orientações declaradas no Lattes dos docentes. Discentes cujo orientador não registrou a orientação não aparecem.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="orientacoes-em-outros-programas">
+          <div class="card-header">
+            <span>
+              Orientações em outros programas
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">11 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-81098829a84c9389a7fe" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-81098829a84c9389a7fe">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2023,2022,2022,2020,2020,2019,2019,2017,2017,2016,2015],["Marcela Camargo Tozzo","Marcela Camargo Tozzo","Walter Ansanello Neto","Marcela Camargo Tozzo","Jennifer Nogueira Rocha","Desiree Alves Lagare","Amanda Matias Barbosa","Anna Carolina da Silva Chaves","Pamela Martin Baneira","Marília Caseiro","Maria Dias Torres Kenedi"],["Variabilidade da Frequência Cardíaca em Pessoas com Dor Crônica no Ombro Expostas à Visualização Passiva de Imagens de Movimento do Ombro","Impacto Motivacional Evocado por Imagens de Movimento do Ombro em Participantes com Dor no Ombro","Desenvolvimento e Análise das Propriedades de Medida da ADAP Shoulder Scale para pacientes com Dor no Ombro","Impacto Motivacional Evocado por Imagens de Movimento do Ombro em Participantes com Dor no Ombro","Associação da Intesidade da Dor e da Incapacidade com Fatores Psicossociais em Mulheres Com Dor Pélvica Crônica","Julgamento da lateralidade das Mãos em Pessoas Acometidas pela Hanseníase","Avaliação Clínica da Integridade Somatossensorial em Indivíduos com Dor no Ombro e um Grupo Controle","Avaliação da Variabilidade da frequência cardíaca, catastrofização e sintomas de ansiedade em pessoas com dor musculoesqueléica crônica","Avaliação da Variabilidade da Frequencia Cardíaca durante a exposição de imagens aversivas em pessoas com dor lombar","Avaliação da dor e do julgamento de lateralidade em pessoas com dor crônica no ombro","Percepção do Paciente quanto à Dor e à Limitação Funcional após Cirurgia de Descompressão Neural Periférica na Hanseníase"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"],["coorientador","coorientador","coorientador","coorientador","orientador","orientador","coorientador","coorientador","coorientador","coorientador","orientador"],["<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>","<span class=\"badge text-bg-success\">concluída<\/span>"],["Reabilitação e Desempenho Funcional","Reabilitação e Desempenho Funcional","Reabilitação e Desempenho Funcional","Reabilitação e Desempenho Funcional","Pesquisa Clinica","Clínica Médica","Reabilitação e Desempenho Funcional","Clínica Médica","Clínica Médica","Reabilitação e Desempenho Funcional","Clínica Médica"],["Universidade de São Paulo","Universidade de São Paulo","Universidade de São Paulo","Universidade de São Paulo","Universidade Federal do Estado do Rio de Janeiro","Universidade Federal do Rio de Janeiro Palavras-chave: Hanseníase, Neuropatia Áreas do conhecimento: Medicina,Fisioterapia e Terapia Ocupacional","Universidade de São Paulo","Universidade Federal do Rio de Janeiro","Universidade Federal do Rio de Janeiro","Universidade de São Paulo","Universidade Federal do Rio de Janeiro"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Discente<\/th>\n      <th>Título<\/th>\n      <th>Orientador(a)<\/th>\n      <th>Papel<\/th>\n      <th>Situação<\/th>\n      <th>Curso<\/th>\n      <th>Instituição<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Discente","targets":1},{"name":"Título","targets":2},{"name":"Orientador(a)","targets":3},{"name":"Papel","targets":4},{"name":"Situação","targets":5},{"name":"Curso","targets":6},{"name":"Instituição","targets":7}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Orientações declaradas no Lattes dos docentes. Discentes cujo orientador não registrou a orientação não aparecem.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="projetos-de-extensao">
+          <div class="card-header">
+            <span>
+              Projetos de extensão
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">8 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-5fcc8c41820192de75ab" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-5fcc8c41820192de75ab">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["2023 – atual","2021 – 2022","2020 – 2021","2019 – atual","2016 – atual","2015 – 2016","2012 – 2013","2012 – atual"],["FisioCast: Aproximação e Divulgação da Prática Profissional por meio de um Podcast","FisioCast: Uso da tecnologia de podcast para facilitar a educação, comunicação e divulgação em Fisioterapia","FisioCast: Uso da tecnologia de podcast para facilitar a educação, comunicação e divulgação em Fisioterapia","FisioCast: Uso da tecnologia de podcast para facilitar a educação, comunicação e divulgação em Fisioterapia","Ações Integradas voltadas a Pacientes com Lesão do Plexo Braquial","A Fisioterapia Baseada em Evide#770;ncia na interlocuc#807;a#771;o entre pesquisa, ensino e comunidade","Promoção da saúde e qualidade de vida na atenção primária","Projeto (des)mancha Brasil: uma proposta interinstitucional para controle da hanseníase"],["<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluído<\/span>","<span class=\"badge text-bg-success\">concluído<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>","<span class=\"badge text-bg-success\">concluído<\/span>","<span class=\"badge text-bg-success\">concluído<\/span>","<span class=\"badge text-bg-info\">em andamento<\/span>"],["Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro-IFRJ","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro-IFRJ","Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro-IFRJ",null,null,"Conselho Nacional de Desenvolvimento Científico e Tecnológico-CNPq",null,null],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Período<\/th>\n      <th>Projeto<\/th>\n      <th>Situação<\/th>\n      <th>Financiadores<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"name":"Período","targets":0},{"name":"Projeto","targets":1},{"name":"Situação","targets":2},{"name":"Financiadores","targets":3},{"name":"Docente","targets":4}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes (todos os anos).
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="projetos-de-desenvolvimento-tecnologico">
+          <div class="card-header">
+            <span>
+              Projetos de desenvolvimento tecnológico
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">1 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-1a989829d366b487aa94" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-1a989829d366b487aa94">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["2019 – atual"],["Desenvolvimento de um Programa de Treinamento em Dor na Modalidade a Distância (TED-On)"],["<span class=\"badge text-bg-info\">em andamento<\/span>"],[null],["Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Período<\/th>\n      <th>Projeto<\/th>\n      <th>Situação<\/th>\n      <th>Financiadores<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"name":"Período","targets":0},{"name":"Projeto","targets":1},{"name":"Situação","targets":2},{"name":"Financiadores","targets":3},{"name":"Docente","targets":4}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes (todos os anos).
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="participacao-em-eventos">
+          <div class="card-header">
+            <span>
+              Participação em eventos
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">62 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-cb55c4173a3d8dd0b4e6" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-cb55c4173a3d8dd0b4e6">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2024,2019,2018,2017,2017,2017,2017,2017,2017,2017,2017,2016,2015,2015,2015,2014,2014,2014,2014,2014,2013,2013,2013,2013,2013,2012,2012,2012,2012,2012,2012,2012,2011,2011,2011,2011,2010,2010,2010,2009,2009,2009,2008,2008,2008,2008,2007,2007,2007,2007,2006,2005,2004,2004,2004,2003,2003,2003,2002,2002,2002,2001],["Moderador no(a) 2024 World Congress on Pain, 2024. (Congresso) Pain, Mind and Movement Simposium.","Conferencista no(a) World Confederation for Physical Therapy Congress, 2019. (Congresso) Teaching People About Pain: Spreading Knowledge And Overcoming Barriers.","Conferencista no(a) Special Interest Group Pain, Mind and Movement - IASP, 2018. (Congresso) The Development of a Children’s pain education book and free internet-based tools for clinicians in Brazil.","Conferencista no(a) CONGRESSO INTERNACIONAL DE FISIOTERAPIA EM COLUNA VERTEBRAL, 2017. (Congresso) Estratégia de Educação em Dor via Internet.","Conferencista no(a) CONGRESSO INTERNACIONAL DE FISIOTERAPIA EM COLUNA VERTEBRAL, 2017. (Congresso) Neurociência do Nocebo e Placebo.","Conferencista no(a) Congresso Brasileiro de Dor, 2017. (Congresso) Medo e Dor: Aspectos da Neurociência..","Conferencista no(a) Congresso Brasileiro de Dor, 2017. (Congresso) Relação entre Dor e Espasticidade.","Conferencista no(a) FORUM INTERNACIONAL DE FISIOTERAPIA BASEADA EM EVIDÊNCIA NA DOR, 2017. (Congresso) Classificação da dor com base em mecanismos.","Conferencista no(a) Pain Science in Motion, 2017. (Congresso) Facial recognition and Theory of Mind in Musculoskeletal Chronic Pain Patients..","Conferencista no(a) Sobramid - III Fórum Internacional de Fisioterapia, 2017. (Congresso) Neurociencia da interação entre dor e emoção.","Conferencista no(a) World Physical Therapy Congress, 2017. (Congresso) WHEN EMOTIONS ARE PAINFUL: INTEGRATING NEUROSCIENCE AND SUBJECTIVE PAIN EXPERIENCE.","Conferencista no(a) International Federation of Orthopaedic Manipulative Physical Therapists, 2016. (Congresso) EXERCISES PRESCRIPTION IN CHRONIC PAIN: DO MANUAL THERAPISTS NEED TO UNDERSTAND EMOTION?.","Conferencista no(a) Congresso Nacional de Fisioterapia da UFRJ, 2015. (Congresso) Entendendo o Cérebro na Dor Crônica.","Conferencista no(a) Congresso da Associação de Neurologistas do Rio de Janeiro, 2015. (Congresso) Dor no Membro Superior nos pacientes Hemiplégicos.","Conferencista no(a) Pain, Mind and Movement, 2015. (Congresso) How to measure the pain area: An Intra- and Inter-Rater Reliability Study Using Image Analysis Software.","Conferencista no(a) Congreso de Terapia Manual Ortopedica, 2014. (Congresso) Neuroscience Education or Manual Therapy in Chronic Pain?.","Conferencista no(a) Congreso de Terapia Manual Ortopedica, 2014. (Congresso) Neck Pain and Sensorimotor disturbances affecting postural stability, head and eye movement control.","Conferencista no(a) Congreso de Terapia Manual Ortopedica, 2014. (Oficina) Desconstrução e Reconstrução: Pensamento Crítico no ensino da Fisioterapia.","Conferencista no(a) FISIOCONNECT, 2014. (Congresso) Protocolo de Exposição Gradual da Imagem no tratamento da dor Crônica.","Conferencista no(a) FISIOCONNECT, 2014. (Congresso) Alterações do controle motor na dor crônica.","Conferencista no(a) Congresso Brasileiro de Fisioterapia, 2013. (Congresso) Pensamento crítico no ensino da Fisioterapia.","Conferencista no(a) IV Congresso Internacional de Reabilitação Neuromusculoesqueléticoico, 2013. (Congresso) Disfunção cervical e suas repercussões no equilíbrio, na posição da cabeça e no movimento dos olhos..","International Leprosy Congress, 2013. (Congresso) A PAIN NEUROMATRIX APPROACH TO LEPROSY PATIENTS WITH CHRONIC PAIN..","Apresentação de Poster / Painel no(a) International Leprosy Congress, 2013. (Congresso) NEUROPATHIC PAIN IN LEPROSY: IS IT TIME TO DISCUSS AN ASSESSMENT PROTOCOL?.","Conferencista no(a) Neuropathic Pain Congress, 2013. (Congresso) Treatment of Chronic Pain in Leprosy Patients: New Aspects to be Considered..","CONGRESSO BRASILEIRO DE FISIOTERAPIA NEUROFUNCIONAL, 2012. (Congresso) DOR EM HANSENÍASE: DEVEMOS SEMPRE PENSAR EM DOR NEUROPÁTICA?.","Apresentação de Poster / Painel no(a) EUROPEAN CONGRESS OF PHYSICAL THERAPY EDUCATION, 2012. (Congresso) COURSE EXPERIENCE QUESTIONNAIRE AS METHOD TO EVALUATE PHYSICAL THERAPY UNDERGRADUATE STUDENTS PERCEPTION IN A PORTFOLIO- BASED LEARNING SYSTEM.","Conferencista no(a) IFOMPT Congress 2012, 2012. (Congresso) DECONSTRUCTION AND RECONSTRUCTION: CRITICAL THINKING IN MANUAL THERAPY EDUCATION..","Apresentação de Poster / Painel no(a) IFOMPT Congress 2012, 2012. (Congresso) Acute effect of sternocleidomastoid passive stretching in head repositioning sense.","Apresentação de Poster / Painel no(a) IFOMPT Congress 2012, 2012. (Congresso) Head repositioning accuracy: Comparison among asymptomatic and mild neck pain student volunteers..","Conferencista no(a) JORNADA REGIONAL DA SONAFE-RJ, 2012. (Outra) ALTERAÇÃO DO CONTROLE MOTOR APÓS LESÃO ESPORTIVA.","Apresentação de Poster / Painel no(a) MIND, PAIN AND MOVEMENT IV, 2012. (Congresso) Quality of life in leprosy pain patients after multidrug (MDT) treatment.","Conferencista no(a) Congresso Brasileiro de Fisioterapia, 2011. (Congresso) INFLUÊNCIA DO ALONGAMENTO MUSCULAR PASSIVO NO CONTROLE SENSÓRIO-MOTOR CERVICAL EM PESSOAS ASSINTOMÁTICAS.","Conferencista no(a) Congresso Brasileiro de Fisioterapia, 2011. (Congresso) CONHECIMENTO E AS REPRESENTAÇÕES SOCIAIS DOS ALUNOS DO CURSO DE FISIOTERAPIA SOBRE A HANSENÍASE.","Congresso Internacional de Reabilitação Musculoesquelética, 2011. (Congresso) AVALIAÇÃO DOS DISTÚRBIOS DO CONTROLE SENSÓRIO-MOTOR EM PESSOAS SADIAS E COM DOR CERVICAL MECÂNICA.","Apresentação de Poster / Painel no(a) World Physical Therapy Congress 2011, 2011. (Congresso) Cervical joint position sense: A comparison between neck pain and asymptomatic student volunteers..","Apresentação de Poster / Painel no(a) Congresso Brasileiro de Fisioterapia Neurofuncional, 2010. (Congresso) Programa Interdisciplinar de Reabilitação Física e Social em Hanseníase em um Hospital Universitário: A participação do fisioterapeuta na recuperação funcional, treinamento e educação continuada.","Apresentação Oral no(a) Congresso Brasileiro de Fisioterapia Neurofuncional, 2010. (Congresso) AVALIAÇÃO DOS DISTÚRBIOS DO CONTROLE SENSÓRIO-MOTOR EM PESSOAS SADIAS E COM DOR CERVICAL MECÂNICA.","Apresentação Oral no(a) XVIII CONGRESSO IBERO LATINO-AMERICANO DE DERMATOLOGÍA, 2010. (Congresso) Cirurgias de prevenção e reabilitação em hanseníase: a experiência de um hospital de referência.","Apresentação de Poster / Painel no(a) 12 World Congress on Public Health, 2009. (Congresso) Surgical interventions preventing nerve damage in leprosy patients.","Congresso Internacional de Reabilitação Neuromusculoesquelética e Esportiva - CIRNE, 2009. (Congresso) .","Conferencista no(a) XVIII Congresso Brasileiro de Fisioterapia, 2009. (Congresso) Abordagem Fisioterapêutica da dor cervical mecânica: O que existe de evidência científica?.","Apresentação de Poster / Painel no(a) 46 Congresso da Associação Brasileira de Educação Médica, 2008. (Congresso) Cirurgias de prevenção e reabilitação em hanseníase: A experiência de um hospital de referência..","Curso de Classificação Internacional de Funcionalidade - CIF, 2008. (Oficina) .","Conferencista no(a) II Fórum da Câmara Técnica de Fisioterapia Esportiva, 2008. (Simpósio) Tratamento osteopático na Pubalgia do atleta..","Conferencista no(a) VII Fisio-Cidade, 2008. (Simpósio) Atuação do fisioterapeuta na avaliação pré temporada da seleção de futebol paraolímpico.","Apresentação de Poster / Painel no(a) 22 Congresso da Confederação Panamericana de Medicina do Esporte, 2007. (Congresso) Prevalência de lesões em atletas de Muay Thai em academias do Rio de Janeiro.","Apresentação de Poster / Painel no(a) 22 Congresso da Confederação Panamericana de Medicina do Esporte, 2007. (Congresso) A Influência do encurtamento dos músculos posteriores da coxa no movimento pélvico e da coluna lombar durante a flexão do tronco..","Moderador no(a) Congresso de atualização em Fisioterapia Músculo-esquelética França-Brasil, 2007. (Congresso) Reabilitação do ombro: O que há de novo?.","Conferencista no(a) Congresso de atualização em Fisioterapia Músculo-esquelética França-Brasil, 2007. (Congresso) Reabilitação do Joelho.","Apresentação de Poster / Painel no(a) II Congresso da Sociedade de Medicina do Esporte do Rio de Janeiro, 2006. (Congresso) A prevalência de dor lombar em atletas de jiu-jitsu de academias do Rio de Janeiro.","Apresentação de Poster / Painel no(a) World Spine III, 2005. (Congresso) Segmentar vertebral stabilization as an efficient physical therapy method to treat chronic low back pain: a review of literature.","Apresentação de Poster / Painel no(a) 36º Congresso Brasileiro de Ortopedia e Traumatologia, 2004. (Congresso) 36º Congresso Brasileiro de Ortopedia e Traumatologia. Áreas do conhecimento: Medicina,Ortopedia Setores de atividade: Cuidado À Saúde das Pessoas, Cuidado À Saúde das Populações Humanas","Curso de Traumatologia Desportiva, 2004. (Congresso) .","Conferencista no(a) I Simpósio de Fisioterapia do Quadril, 2004. (Simpósio) I Simpósio de Fisioterapia do Quadril. Áreas do conhecimento: Medicina,Ortopedia Setores de atividade: Saúde Humana, Cuidado À Saúde das Pessoas, Cuidado À Saúde das Populações Humanas","Conferencista no(a) Congresso Brasileiro de Quadril, 2003. (Congresso) Congresso Brasileiro de Quadril. Áreas do conhecimento: Medicina,Ortopedia,Cirurgia Setores de atividade: Saúde Humana, Cuidado À Saúde das Pessoas, Cuidado À Saúde das Populações Humanas","Apresentação de Poster / Painel no(a) II Encontro de Fisioterapia do Hospital Pedro Ernesto, 2003. (Encontro) Avaliação das escolioses através da estereofotografia de Moire.","Conferencista no(a) III FisioCidade, 2003. (Simpósio) Mobilização precoce nas lesões do ligamento cruzado anterior em atletas.","Conferencista no(a) I Jornada de Fisioterapia do HCAP, 2002. (Simpósio) Estabilização Dinâmica da Coluna Lombar.","Apresentação de Poster / Painel no(a) II Congresso de Fisioterapia da Universidade Federal de Juiz de Fora, 2002. (Congresso) A utilização da estereofotografia de Moire para detecção de escoliose nos acadêmicos de fisioterapia da UFRJ.","Apresentação (Outras Formas) no(a)II FisioCidade, 2002. (Simpósio) Estabilização Dinâmica da Coluna Lombar.","Conferencista no(a) I FisioCidade, 2001. (Simpósio) Princípios Básicos da Osteopatia."],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Participação<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Participação","targets":1},{"name":"Docente","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="comissoes-julgadoras">
+          <div class="card-header">
+            <span>
+              Comissões julgadoras
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">6 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-ff70a964f5f9764d5d40" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-ff70a964f5f9764d5d40">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2025,2025,2024,2015,2011,2004],["Professor titular","Professor titular","Professor titular","Concurso público","Concurso público","Professor titular"],[null,null,null,null,null,null],["Progressão como docente para a classe E / Titular do Departamento de Fisioterapia da Universidade Federal de Sergipe.","Promoção à classe de Professor Titular da Carreira do Magistério Superior","Comissão Especial para Avaliação de acesso à classe Titular de Carreira EBTT","Concurso para Docente Efetivo da disciplina Fisioterapia na Saúde do Idoso, Hidrocinesioterapia, Supervisão de Estágio","Concurso Docente Efetivo para a Disciplina de Neuromusculoesquelético I","Comissão de Avaliação dos Candidatos para Docência"],[null,null,null,null,null,null],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Tipo<\/th>\n      <th>Candidato(a)<\/th>\n      <th>Título<\/th>\n      <th>Instituição<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Tipo","targets":1},{"name":"Candidato(a)","targets":2},{"name":"Título","targets":3},{"name":"Instituição","targets":4},{"name":"Docente","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes. Inclui bancas em outros programas e instituições.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="revisao-de-periodicos">
+          <div class="card-header">
+            <span>
+              Revisão de periódicos
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">11 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-10a4959f7ca27b66ac81" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-10a4959f7ca27b66ac81">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["BMC MUSCULOSKELETAL DISORDERS","Musculoskeletal Science and Practice","EUROPEAN SPINE JOURNAL","Scandinavian Journal Of Pain","Brazilian Journal of Physical Therapy","Physiotherapy Theory and Practice","Journal of Orthopaedic Surgery and Research","Biocybernetics and Biomedical Engineering","The Journal of Orthopaedic and Sports Physical Therapy","Leprosy Review","Revista Brasileira de Medicina do Esporte"],[2023,2020,2019,2019,2015,2015,2014,2013,2010,2008,2007],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Periódico<\/th>\n      <th>Desde<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Periódico","targets":0},{"name":"Desde","targets":1},{"name":"Docente","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="corpo-editorial">
+          <div class="card-header">
+            <span>
+              Corpo editorial
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">2 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-e38f88a272f7115ea2d1" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-e38f88a272f7115ea2d1">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["Archives of Physiotherapy","EVIDENCE - JOURNAL OF EVIDENCE BASED HEALTH CARE"],[2020,2018],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Periódico<\/th>\n      <th>Desde<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":1},{"name":"Periódico","targets":0},{"name":"Desde","targets":1},{"name":"Docente","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="atuacao-profissional">
+          <div class="card-header">
+            <span>
+              Atuação profissional
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">24 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-093f2a02d8242059f36f" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-093f2a02d8242059f36f">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["","","","","","","","","","","","","","","","","","","","","","","",""],["Professor Adjunto","Servidor público","Colaborador","Colaborador","Colaborador","Colaborador","Colaborador","Servidor público","Professor Visitante","Colaborador","Colaborador","Servidor público","Colaborador","Colaborador","Colaborador","Professor Visitante","Servidor público","Servidor público","Servidor público","Servidor público","Colaborador","Professor","Servidor público","Colaborador"],["Professor","Coordenador de Programa de Pós-Graduação","IASP Fellowship, Grants, and Awards Working G","IASP Terminology Task Force","IASP Developing Countries Working Group","Conselheiro","Comissão de Pesquisa","Professor Titular","Docente","Colaborador","Colaborador","Grupo de Trabalho de Implantação do Mestrado","Colaborador","Chair","Pesquisador","Pesquisador","Membro do NDE do curso de Fisioterapia","Docente do Curso de Fisioterapia","Coordenador da Clínica Escola","Coordenador de Extensão","Colaborador","Professor auxiliar","Professor","Fisioterapeuta"],[2024,2024,2024,2024,2024,2024,2024,2023,2021,2021,2021,2020,2020,2018,2013,2012,2012,2010,2010,2010,2008,2003,2001,2001],[null,null,null,null,null,null,null,null,null,null,null,2024,null,2024,2020,null,2018,null,2014,2011,2010,2011,2007,2010],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Instituição<\/th>\n      <th>Vínculo<\/th>\n      <th>Função<\/th>\n      <th>Início<\/th>\n      <th>Fim<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":[3,4]},{"name":"Instituição","targets":0},{"name":"Vínculo","targets":1},{"name":"Função","targets":2},{"name":"Início","targets":3},{"name":"Fim","targets":4},{"name":"Docente","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="formacao-complementar">
+          <div class="card-header">
+            <span>
+              Formação complementar
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">7 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-116fc5ac2c5714ec28cb" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-116fc5ac2c5714ec28cb">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2023,2022,2019,2004,2004,2000,2000],["Curso de curta duração em Aplicações de Large Language Models (LLMs) na Área Médica. (Carga horária: 90h)","Curso de curta duração em Processamento de Linguagem Natural e Reconhecimento de Voz. (Carga horária: 54h)","Curso de curta duração em Ciências de Dados para Área da Saúde. (Carga horária: 64h)","Extensão universitária em Cirurgia do Joelho","Extensão universitária em Traumatologia Desportiva","Osteopatia","Extensão universitária em Osteopatia"],["Data Science Academy , DS Academy , Brasília, Brasil","Data Science Academy , DS Academy , Brasília, Brasil","Data Science Academy, DSA, Brasil","Sociedade Brasileira de Ortopedia e Traumatologia, SBOT, Brasil","Sociedade Brasileira de Ortopedia e Traumatologia, SBOT, Brasil","Instituto Brasileiro de Osteopatia, IBO, Brasil","Sociedade Brasileira de Osteopatia, SBO, Brasil"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Curso<\/th>\n      <th>Instituição<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Curso","targets":1},{"name":"Instituição","targets":2},{"name":"Docente","targets":3}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="areas-de-atuacao">
+          <div class="card-header">
+            <span>
+              Áreas de atuação
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">4 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-14eeca558fec9b0ea035" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-14eeca558fec9b0ea035">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["Grande área: Ciências da Saúde / Área: Fisioterapia e Terapia Ocupacional / Subárea: Fisioterapia","Grande área: Ciências da Saúde / Área: Medicina / Subárea: Radiologia Médica","Grande área: Ciências Biológicas / Área: Fisiologia / Subárea: Fisiologia de Órgãos e Sistemas / Especialidade: Neurofisiologia","Grande área: Ciências da Saúde / Área: Medicina / Subárea: Neurociência"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Área<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"name":"Área","targets":0},{"name":"Docente","targets":1}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="idiomas">
+          <div class="card-header">
+            <span>
+              Idiomas
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">5 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-b39b7a214618cf839207" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-b39b7a214618cf839207">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["Alemão","Inglês","Espanhol","Francês","Italiano"],["Compreende Razoavelmente, Fala Razoavelmente, Escreve Razoavelmente, Lê Razoavelmente","Compreende Bem, Fala Bem, Escreve Bem, Lê Bem","Compreende Razoavelmente, Fala Razoavelmente, Lê Razoavelmente","Compreende Razoavelmente, Lê Bem","Compreende Bem, Fala Razoavelmente, Escreve Razoavelmente, Lê Bem"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Idioma<\/th>\n      <th>Proficiência<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"name":"Idioma","targets":0},{"name":"Proficiência","targets":1},{"name":"Docente","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="outras-informacoes">
+          <div class="card-header">
+            <span>
+              Outras informações
+              <span class="badge rounded-pill text-bg-warning ms-2 fw-normal" title="Seção do Lattes que não existe no template original">Lattes+</span>
+            </span>
+            <span class="badge text-bg-light fw-normal">3 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-8806676686d60dfcb5b1" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-8806676686d60dfcb5b1">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[["Membro da World Confederation for Physical Therapy","Membro da Associacao de Fisioterapeuta do Brasil (AFB)","Membro da World Spine Society"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Informação<\/th>\n      <th>Docente<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"name":"Informação","targets":0},{"name":"Docente","targets":1}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+      </div>
+    </div>
+    <footer class="rodape border-top mt-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <img class="ppg" src="img/logo_programa.png" alt="Logotipo do PPGCTIS"/>
+          <img src="img/logo_instituicao.png" alt="Logotipo do IFRJ"/>
+          <span class="ms-2">
+            PPGCTIS
+             · 
+            Instituto Federal do Rio de Janeiro (IFRJ)
+          </span>
+        </div>
+        <span>Dados do Currículo Lattes (CNPq), gerados em 10/12/2026. Confira sempre na fonte.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

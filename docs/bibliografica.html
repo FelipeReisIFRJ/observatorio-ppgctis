@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>body{background-color:white;}</style>
+<script src="lib/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<link href="lib/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet" />
+<script src="lib/bootstrap-5.3.1/bootstrap.bundle.min.js"></script>
+<script src="lib/bs3compat-0.6.1/transition.js"></script>
+<script src="lib/bs3compat-0.6.1/tabs.js"></script>
+<script src="lib/bs3compat-0.6.1/bs3compat.js"></script>
+<link href="lib/htmltools-fill-0.5.7/fill.css" rel="stylesheet" />
+<script src="lib/bslib-component-js-0.6.1/components.min.js"></script>
+<script src="lib/bslib-component-js-0.6.1/web-components.min.js" type="module"></script>
+<link href="lib/bslib-component-css-0.6.1/bslib-component-css.min.css" rel="stylesheet" />
+<script src="lib/bslib-tag-require-0.6.1/tag-require.js"></script>
+<script src="lib/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="lib/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="lib/datatables-binding-0.31/datatables.js"></script>
+<link href="lib/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="lib/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="lib/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="lib/jszip-1.13.6/jszip.min.js"></script>
+<link href="lib/dt-ext-buttons-1.13.6/css/buttons.dataTables.min.css" rel="stylesheet" />
+<script src="lib/dt-ext-buttons-1.13.6/js/dataTables.buttons.min.js"></script>
+<script src="lib/dt-ext-buttons-1.13.6/js/buttons.html5.min.js"></script>
+<script src="lib/dt-ext-buttons-1.13.6/js/buttons.colVis.min.js"></script>
+<script src="lib/dt-ext-buttons-1.13.6/js/buttons.print.min.js"></script>
+<link href="lib/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet" />
+<script src="lib/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+  <title>Bibliográfica | Observatório PPGCTIS</title>
+  <meta name="claude:search" content="Observatório de programa de pós-graduação com indicadores extraídos do Currículo Lattes dos docentes. Menus levam a tabelas pesquisáveis de produção bibliográfica e técnica, orientações, bancas, projetos e status de atualização dos currículos. Visual institucional verde e preto com faixa de logotipos, cards de indicadores e gráfico de produção por ano, como um painel de pós-graduação."/>
+  <link rel="icon" type="image/png" href="img/logo_programa.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"/>
+</head>
+<body>
+  <div class="faixa-inst">
+    <div class="container-xxl d-flex align-items-center justify-content-between py-2 gap-3">
+      <a class="marca" href="index.html">
+        <img src="img/logo_programa.png" alt="Logotipo do PPGCTIS"/>
+        <div>
+          <div class="sigla">
+            Observatório 
+            PPGCTIS
+          </div>
+          <div class="nome d-none d-md-block">Programa de Pós-Graduação em Ciência, Tecnologia e Inovação em Saúde</div>
+        </div>
+      </a>
+      <a class="inst" href="https://www.ifrj.edu.br/" target="_blank" rel="noopener">
+        <img src="img/logo_instituicao.png" alt="Instituto Federal do Rio de Janeiro"/>
+      </a>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-dark menu-obs sticky-top py-0">
+    <div class="container-xxl">
+      <button class="navbar-toggler my-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link " href="index.html">Início</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programa</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="programa.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#area-de-avaliacao">Área de avaliação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#area-de-concentracao">Área de concentração</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#linhas-de-pesquisa">Linhas de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#projetos-de-pesquisa">Projetos de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#agendas-de-pesquisa">Agendas de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#financiadores">Financiadores</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#infraestrutura">Infraestrutura</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#laboratorios-de-pesquisa">Laboratórios de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#cursos">Cursos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#estrutura-curricular">Estrutura curricular</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#processo-seletivo-para-ingresso">Processo seletivo para ingresso</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#bolsas-de-estudo">Bolsas de estudo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#calendarios">Calendários</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#turmas">Turmas</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#convenios-institucionais">Convênios institucionais</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#cooperacao-entre-instituicoes">Cooperação entre instituições</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#internacionalizacao">Internacionalização</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pessoas</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="pessoas.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#secretaria">Secretaria</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#coordenacao">Coordenação</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#docentes">Docentes</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#pos-doutorandos">Pós-doutorandos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#discentes">Discentes</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#egressos">Egressos</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#encerrados">Encerrados</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#bacharelado">Bacharelado</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#grupos-de-pesquisa">Grupos de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="pessoas.html#participantes-externos">Participantes externos</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Teses e dissertações</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="dissertacoes.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#bancas-examinadoras">Bancas examinadoras</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#teses">Teses</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#dissertacoes">Dissertações</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bibliográfica</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="bibliografica.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#artigo-em-jornal-ou-revista">Artigo em jornal ou revista</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#artigo-em-periodico">Artigo em periódico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#livro">Livro</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#partitura">Partitura</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#trabalho-em-anais">Trabalho em anais</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#traducao">Tradução</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="bibliografica.html#outro">Outro</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Técnica</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="tecnica.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#apresentacao-de-trabalho">Apresentação de trabalho</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#cartas-mapas-ou-similares">Cartas, mapas ou similares</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#curso-de-curta-duracao">Curso de curta duração</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-aplicativo">Desenvolvimento de aplicativo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-material-didatico-e-instrucional">Desenvolvimento de material didático e instrucional</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-produto">Desenvolvimento de produto</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#desenvolvimento-de-tecnica">Desenvolvimento de técnica</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#editoria">Editoria</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#manutencao-de-obra-artistica">Manutenção de obra artística</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#maquete">Maquete</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#organizacao-de-evento">Organização de evento</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#patente">Patente</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#programa-de-radio-ou-tv">Programa de rádio ou TV</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#relatorio-de-pesquisa">Relatório de pesquisa</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#servico-tecnico">Serviço técnico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="tecnica.html#outro">Outro</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Atuação</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="atuacao.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#iniciacao-cientifica">
+                  Iniciação científica
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#tcc-de-graduacao">
+                  TCC de graduação
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#orientacoes-em-outros-programas">
+                  Orientações em outros programas
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#projetos-de-extensao">
+                  Projetos de extensão
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#projetos-de-desenvolvimento-tecnologico">
+                  Projetos de desenvolvimento tecnológico
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#participacao-em-eventos">
+                  Participação em eventos
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#comissoes-julgadoras">
+                  Comissões julgadoras
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#revisao-de-periodicos">
+                  Revisão de periódicos
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#corpo-editorial">
+                  Corpo editorial
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#atuacao-profissional">
+                  Atuação profissional
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#formacao-complementar">
+                  Formação complementar
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#areas-de-atuacao">
+                  Áreas de atuação
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#idiomas">
+                  Idiomas
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="atuacao.html#outras-informacoes">
+                  Outras informações
+                  <span class="badge rounded-pill text-bg-warning ms-1">Lattes+</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Destaques</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="destaques.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#egressos-de-destaque">Egressos de destaque</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-engajamento">Produção: Engajamento</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-citacoes">Produção: Citações</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#producao-prestigio-do-periodico">Produção: Prestígio do periódico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#premios">Prêmios</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#premio-capes-de-tese">Prêmio CAPES de Tese</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#representatividade">Representatividade</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="destaques.html#divulgacao-cientifica">Divulgação científica</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Impactos</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="impactos.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-educacional">Impacto educacional</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-cientifico">Impacto científico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-tecnologico-economico">Impacto tecnológico/econômico</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#impacto-sociocultural">Impacto sociocultural</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="impactos.html#acoes-durante-a-pandemia">Ações durante a pandemia</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Autoavaliação</a>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-item fw-semibold" href="autoavaliacao.html">Visão geral</a>
+              </li>
+              <li>
+                <hr class="dropdown-divider"/>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#2025-2028">2025-2028</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="autoavaliacao.html#2021-2024">2021-2024</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link " href="atualizacao.html" title="Atualização" aria-label="Atualização">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M142.9 142.9c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5c0 0 0 0 0 0H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5c7.7-21.8 20.2-42.3 37.8-59.8zM16 312v7.6 .7V440c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l41.6-41.6c87.6 86.5 228.7 86.2 315.8-1c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.2 62.2-162.7 62.5-225.3 1L185 329c6.9-6.9 8.9-17.2 5.2-26.2s-12.5-14.8-22.2-14.8H48.4h-.7H40c-13.3 0-24 10.7-24 24z"/></svg>
+              <span class="ms-1 d-lg-none d-xxl-inline">Atualização</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="downloads.html" title="Downloads" aria-label="Downloads">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+              <span class="ms-1 d-lg-none d-xxl-inline">Downloads</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-xxl py-4">
+    <div class="hero d-flex align-items-center gap-3">
+      <div class="icone-pag"><svg aria-hidden="true" role="img" viewBox="0 0 576 512" style="height:1em;width:1.12em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"/></svg></div>
+      <div>
+        <h1>Bibliográfica</h1>
+        <p>Artigos, livros, anais e traduções.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="card indice p-2">
+          <div class="small text-uppercase text-body-secondary fw-semibold px-2 pt-1 pb-2">Nesta página</div>
+          <a href="#artigo-em-jornal-ou-revista">
+            <span>Artigo em jornal ou revista</span>
+            <span class="badge rounded-pill text-bg-light">0</span>
+          </a>
+          <a href="#artigo-em-periodico">
+            <span>Artigo em periódico</span>
+            <span class="badge rounded-pill text-bg-primary">86</span>
+          </a>
+          <a href="#livro">
+            <span>Livro</span>
+            <span class="badge rounded-pill text-bg-primary">4</span>
+          </a>
+          <a href="#partitura">
+            <span>Partitura</span>
+            <span class="badge rounded-pill text-bg-light">0</span>
+          </a>
+          <a href="#trabalho-em-anais">
+            <span>Trabalho em anais</span>
+            <span class="badge rounded-pill text-bg-primary">2</span>
+          </a>
+          <a href="#traducao">
+            <span>Tradução</span>
+            <span class="badge rounded-pill text-bg-primary">21</span>
+          </a>
+          <a href="#outro">
+            <span>Outro</span>
+            <span class="badge rounded-pill text-bg-primary">7</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5" id="artigo-em-jornal-ou-revista">
+          <div class="card-header">
+            <span>Artigo em jornal ou revista</span>
+            <span class="badge text-bg-light fw-normal">0 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div class="vazio">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M121 32C91.6 32 66 52 58.9 80.5L1.9 308.4C.6 313.5 0 318.7 0 323.9V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V323.9c0-5.2-.6-10.4-1.9-15.5l-57-227.9C446 52 420.4 32 391 32H121zm0 64H391l48 192H387.8c-12.1 0-23.2 6.8-28.6 17.7l-14.3 28.6c-5.4 10.8-16.5 17.7-28.6 17.7H195.8c-12.1 0-23.2-6.8-28.6-17.7l-14.3-28.6c-5.4-10.8-16.5-17.7-28.6-17.7H73L121 96z"/></svg>
+               
+              Nenhum registro nos currículos lidos.
+            </div>
+          </div>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="artigo-em-periodico">
+          <div class="card-header">
+            <span>Artigo em periódico</span>
+            <span class="badge text-bg-light fw-normal">86 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-e940df845b01b01950cb" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-e940df845b01b01950cb">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2026,2026,2026,2026,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021],["Patient-targeted smartphone applications for pain management: A review of brazilian app markets","The effect of positive, neutral, and negative expectations about spinal manipulative therapy on pain intensity in chronic low back pain: A randomized controlled trial","Toward a shared framework for therapeutic pain education: a Delphi-based international consensus","Towards a tool to discriminate between pain mechanistic descriptors: expert ranking of clinical features and allocation of weights using a forced choice paradigm","Association between perception of harm and valence of shoulder movement images with disability levels related to chronic shoulder pain","Beyond a Diagnosis: A Qualitative Study of Women's Experiences of Painful Sexual Intercourse","Cervical flexion posture during smartphone use was not a risk factor for neck pain, but low sleep quality and insufficient levels of physical activity were. A longitudinal investigation","Comparing the efficacy of two E-learning programs on physiotherapists' knowledge, attitudes, and confidence in musculoskeletal pain management: A randomized trial","Complaints and pain predominance in running-related injuries: A Bayesian inference analyses","Defining core competencies for telehealth in healthcare higher education: A Delphi study","Effectiveness and Cost-Effectiveness of an Internet-Based Self-Management Program for People With Chronic Pain: A Randomised Controlled Trial With Economic Evaluation (the ReabilitaDOR Trial)","Mapping global research on artificial intelligence in physical therapy: a bibliometric analysis from 1990 to 2023","Mapping the Choosing Wisely campaigns in physical therapy: Are we missing an opportunity to reduce low-value care?","Orofacial Pain is Underrepresented in Brazilian Dental Education: Findings from a National Cross- Sectional Study","PAIN INTENSITY AND LOWER LIMB DYNAMIC BALANCE WERE RELATED TO THE LATERALITY JUDGMENT TEST OF PATIENTS WITH PATELLOFEMORAL PAIN","Prevalência de dores musculoesqueléticas e fatores associados em jogadores de futevôlei no Brasil","Unraveling the role of fear and avoidance behavior in chronic musculoskeletal pain: from theory to physical therapy clinical practice","Are we missing the opioid consumption in low- and middle-income countries?","Artificial intelligence and machine-learning approaches in sports: Concepts, applications, challenges, and future perspectives","Assessing the performance of AI chatbots in answering patients’ common questions about low back pain","Contents and delivery methods of pain neuroscience education in pediatrics: A scoping review","Contesting the BACPAP consortium's consensus - Authors' reply","Fear and avoidance of shoulder movement according to the International Code of Functioning: cross-sectional study","Health systems strengthening to arrest the global disability burden: empirical development of prioritised components for a global strategy for improving musculoskeletal health","Low-Value Practices for Pelvic Floor Dysfunction-Choosing Wisely Recommendations from the Brazilian Association of Physiotherapy in Women’s Health: Observational Study","Machine learning methods in physical therapy: A scoping review of applications in clinical context","Motivational impact, self-reported fear, avoidance, and harm perception of shoulder movements pictures in people with chronic shoulder pain","Nociceptive, neuropathic, or nociplastic low back pain? The low back pain phenotyping (BACPAP) consortium's international and multidisciplinary consensus recommendations","Pain intensity scales: A cross-sectional study on the preferences and knowledge of physiotherapists and participants with musculoskeletal pain","REIS, FELIPE. Letter to the editor on 'Education on pain disciplines in physical therapy in Chile: In need of change'","Uncovering emotional and network dynamics in the speech of patients with chronic low back pain","Dissemination and evaluation of a global health systems strengthening roadmap for musculoskeletal health - insights and future directions","Education on pain disciplines in physical therapy in Chile: In need of change","Exploratory analysis of 5 supervised machine learning models for predicting the efficacy of the endogenous pain inhibitory pathway in patients with musculoskeletal pain","Implementation of an online pain science education for chronic musculoskeletal pain in Brazilian public health system: protocol for a hybrid type III randomised controlled trial with economic evaluation","Interferência da dor, sintomas do tipo neuropático, intensidade da dor e sintomas de sensibilização central afetam negativamente a capacidade funcional dos indivíduos após a febre Chicungunha: estudo transversal","Investigating the hypoalgesic effects of spinal manipulative therapy using hidden pain conditioning and positive expectation in patients with chronic low back pain: protocol for a randomised controlled trial","JANDRE. Credibilidade, acurácia e legibilidade das informações orientadas ao paciente sobre dor lombar em sites brasileiros: uma revisão de método misto","Knowledge on cause, clinical manifestation and treatment for fibromyalgia among medical doctors: A worldwide survey","Lack of evidence-based practice discipline in the curriculums of the Brazilian undergraduate dentistry programs","Panorama do Telediagnóstico no Brasil no Período de 2016 à Primeira Onda da Pandemia de Covid-19","Relationship between the Widespread Pain Index and the PainMAP software for pain sites measurement in patients with Widespread Pain","Reliability and Validity of the Avoidance of Daily Activities Photo Scale for Patients with Shoulder Pain (ADAP Shoulder Scale)","A journey to learn about pain-: the development and validation of a comic book about pain neuroscience education for children","Abordagem terapêutica do medo relacionado à dor e da evitação em adultos com dor musculoesquelética crônica: revisão integrativa e roteiro para o clínico","Cognitive functional therapy compared with core exercise and manual therapy in patients with chronic low back pain: randomised controlled trial","Comment on: Text neck misdiagnosed as fibromyalgia","Context and priorities for health systems strengthening for pain and disability in low- and middle-income countries: a secondary qualitative study and content analysis of health policies","Cross-cultural adaptation of the painDETECT questionnaire into Brazilian Portuguese","Culture and musculoskeletal pain: strategies, challenges, and future directions to develop culturally sensitive physical therapy care","Development of the Avoidance Daily Activities Photo Scale for Patients With Shoulder Pain","Do patients with fibromyalgia have body image and tactile acuity distortion?","Features and methods to discriminate between mechanism-based categories of pain experienced in the musculoskeletal system","Iniciativa Choosing Wisely Brasil para a Fisioterapia na Saúde da Mulher/Assoalho Pélvico: protocolo de estudo","JANDRE. Spreading the word: pediatric pain education from treatment to prevention","Lifestyle and Pain following Cancer: State-of-the-Art and Future Directions","Meditation for adults with non-specific low back pain: a systematic review and meta-analysis","Pacientes com fibromialgia apresentam fenótipos de dor diferentes em comparação com pacientes com dor generalizada","Pain in Athletes: Current Knowledge and Challenges","Painting my pain’: the use of pain drawings to assess multisite pain in women with primary dysmenorrhea","Patients should not rely on low back pain information from Brazilian official websites: A mixed-methods review","Use of the painDETECT to discriminate musculoskeletal pain phenotypes","Which psychosocial factors are related to severe pain and functional limitation in patients with low back pain?","- Your spine is so worn out’ - the influence of clinical diagnosis on beliefs in patients with non-specific chronic low back pain - a qualitative study’","Association Between Text Neck and Neck Pain in Adults","Autonomic dysregulation and impairments in the recognition of facial emotional expressions in patients with chronic musculoskeletal pain","Brain emotional reactivity with anxiety symptoms in treated leprosy patients: An evaluation of a stigmatized condition","Central Sensitization Inventory is a useless instrument for detection of the impairment of the conditioned pain modulation in patients with chronic musculoskeletal pain","Choosing Wisely Brazil: top 5 low-value practices that should be avoided in musculoskeletal physical therapy","Clinical evaluation of somatosensory integrity in people with chronic shoulder pain","Consensus on evidence-based medicine curriculum contents for healthcare schools in Brazil","Diagnostic accuracy of the clinical indicators to identify central sensitization pain in patients with musculoskeletal pain","Evaluation of an on-line resource for pain education by health professionals and people with musculoskeletal pain","Feasibility, Usability and Implementation Context of an Internet-Based Pain Education and Exercise Program for Chronic Musculoskeletal Pain: a pilot trial of the REABILITADOR program (Preprint)","Health systems strengthening to arrest the global disability burden: empirical development of prioritised components for a global strategy for improving musculoskeletal health","Heart Rate Variability and Pain Sensitivity in Chronic Low Back Pain Patients Exposed to Passive Viewing of Photographs of Daily Activities","Heart rate variability in patients with low back pain: a systematic review","Laterality judgement task in people affected by leprosy","Letter to the editor concerning the article","One Session of Spinal Manipulation Improves the Cardiac Autonomic Control in Patients with Musculoskeletal Pain","Perceived injustice and pain intensity in patients with chronic musculoskeletal pain: crosssectional study","Prescription of exercises for the treatment of chronic pain along the continuum of nociplastic pain: A systematic review with meta-analysis","Self-Guided Web-Based Pain Education for People With Musculoskeletal Pain: A Systematic Review and Meta-Analysis","Structural equation modelling provides insights to understand the construct of chronic pain in women with rheumatoid arthritis","Telehealth in low- and middle-income countries: bridging the gap or exposing health disparities?","Two-point discrimination and judgment of laterality in individuals with chronic unilateral non-traumatic shoulder pain"],["FAVRAT, CAROLINE MAIA NEVES; FERNANDEZ, JESSICA; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE J.J","CAMPANHA, BIANCA EMANUELLI SAES; LIMA, THAMIRIS COSTA DE; NOGUEIRA CARRER, HELEN CRISTINA; GEORGE, STEVEN Z.; REIS, FELIPE J.J.; CHAVES, THAÍS CRISTINA","DI-BONAVENTURA, SILVIA; GURDIEL-ÁLVAREZ, FRANCISCO; REINA-VARONA, ÁLVARO; CUENCA-MARTÍNEZ, FERRAN; FERNÁNDEZ-CARNERO, JOSUÉ; GRANDE-ALONSO, MÓNICA; HUYSMANS, EVA; LA TOUCHE, ROY; MONTERO-CUADRADO, FEDERICO; NUÑEZ-CORTES, RODRIGO; PARDO-MONTERO, JOAQUÍN; PARIS-ALEMANY, ALBA; PUENTEDURA, EMILIO L; REIS, FELIPE J J; ROSSETTINI, GIACOMO; RYAN, CORMAC G; SILVA, ANABELA G; SUSO-MARTÍ, LUÍS; VAN WILGEN, PAUL; WIJMA, AMARINS; ZIMNEY, KORY; FERRER-PEÑA, RAÚL","SHRAIM, MUATH A.; STERLING, MICHELE; SLUKA, KATHLEEN A.; ARENDT-NIELSEN, LARS; BACKONJA, MIROSLAV; BARON, RALF; BLECHSCHMIDT, VIVIAN; CLAUW, DANIEL J.; COHEN, MILTON; COOMBES, BROOKE K.; ELSENBRUCH, SIGRID; GILRON, IAN; HARRIS, RICHARD E.; JONES, LESTER E.; KAPRELI, ELENI; KATO, FUSAO; KOSEK, EVA; MADDEN, VICTORIA J.; NIJS, JO; REIS, FELIPE J. J.; RICE, ANDREW C.; RINGKAMP, MATTHIAS; SCHMID, ANNINA B.; IRANI, ANUSHKA; VEASLEY, CHRISTIN; HODGES, PAUL W.","TOZZO, MARCELA CAMARGO; REIS, FELIPE J.J.; ALAITI, RAFAEL KRASIC; HOTTA, GISELE HARUMI; OLIVEIRA, ANAMARIA SIRIANI DE","DOS SANTOS, ANDRESA AGUIAR; MENEZES, MICHELE; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE J. J","CORREIA, IGOR MACEDO TAVARES; FERREIRA, ARTHUR DE SÁ; GOMES, JESSICA FERNANDEZ MOSQUEIRA; REIS, FELIPE JOSÉ JANDRE; NOGUEIRA, LEANDRO ALBERTO CALAZANS; MEZIAT-FILHO, NEY","COUTINHO, THAISSA RODRIGUES; ALAITI, RAFAEL KRASIC; SARAGIOTTO, BRUNO TIROTTI; REZENDE, JULIANA; OLIVEIRA, KÉSIA; NUNES, THAYNÁ; FUKUSAWA, LEANDRO; REIS, FELIPE J.J","LEITE, MARIANA NASCIMENTO; VALLIO, CAIO SAIN; MARINELLI, PAMELA; JANDRE REIS, FELIPE JOSÉ; FILHO, NEY MEZIAT; HESPANHOL, LUIZ","JACOB, MARIA FERNANDA A.; FANDIM, JUNIOR V.; REIS, FELIPE J.J.; HARTVIGSEN, JAN; FERREIRA, PAULO H.; SARAGIOTTO, BRUNO T.","SARAGIOTTO, BRUNO T; FIORATTI, IURI; REIS, FELIPE J J; FANDIM, JUNIOR V; VALLIO, VITOR; COSTA, LEONARDO OP; MAHER, CHRIS G; YAMATO, TIÊ P; MIYAMOTO, GISELA C","REIS, FELIPE J. J.; NEVES, GABRIELA DE ASSIS; CARVALHO, MATHEUS BARTHOLAZZI LUGÃO DE; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; MEDEIROS, FLÁVIA CORDEIRO; SÁ FERREIRA, ARTHUR DE","YI, LIU CHIAO; ZADRO, JOSHUA R; SOARES, RENATO J; MEZIAT-FILHO, NEY; REIS, FELIPE.J.J","VAGNER GONÇALVES PERES, CARLOS; RODRIGUES THOMES, CAROLINE; ALMONFREY TOTTOLA, MARY ELLEN; JÉSSICA GOBETTI MACHADO, ALINNY; OLIVEIRA LIRA, ADRIANA DE; BUTINI OLIVEIRA, LUCIANA; JOSÉ JANDRÉ DOS REIS, FELIPE; FARIA SANGLARD, LUCIANA","MOREIRA, LUIZA FERREIRA; COELHO, VANESSA KNUST; MENDONÇA, LUCAS FERREIRA; REIS, FELIPE J.J.; TELLES, GUSTAVO FELICIO; CALAZANS NOGUEIRA, LEANDRO ALBERTO","CORREIA, IGOR; PAZ, THIAGO; PULCHERIO, GUILHERME; TELLES, GUSTAVO; REIS, FELIPE; MEZIAT-FILHO, NEY","ALAITI, RAFAEL KRASIC; REIS, FELIPE J.J.; ARRUDA-SANCHEZ, TIAGO; CANEIRO, JP; MEULDERS, ANN","CORREIA, IGOR; MEZIAT-FILHO, NEY; FURLAN, ANDREA D.; SARAGIOTTO, BRUNO; REIS, FELIPE J. J","REIS, FELIPE J.J.; ALAITI, RAFAEL KRASIC; VALLIO, CAIO SAIN; HESPANHOL, LUIZ","SCAFF, SIMONE P S; REIS, FELIPE J J; FERREIRA, GIOVANNI E; JACOB, MARIA FERNANDA; SARAGIOTTO, BRUNO T","REZENDE, JULIANA; ACALANTIS, LOUISE; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; ICKMANS, KELLY; REIS, FELIPE J.J","KOSEK, EVA; NIJS, JO; CHIAROTTO, ALESSANDRO; COOK, CHAD; DANNEELS, LIEVEN A; FERNÁNDEZ-DE-LAS-PEÑAS, CÉSAR; HODGES, PAUL W; KOES, BART; LOUW, ADRIAAN; OSTELO, RAYMOND; SCHOLTEN-PEETERS, GWENDOLYNE G M; STERLING, MICHELE; ALKASSABI, OTHMAN; ALSOBAYEL, HANA; BEALES, DARREN; BILIKA, PARASKEVI; CLARK, JACQUI R; DE BAETS, LIESBET; DEMOULIN, CHRISTOPHE; DE ZOETE, RUTGER M J; ELMA, ÖMER; GUTKE, ANNELIE; HANAFI, RIKARD; BOENDERMAKER, SABINA HOTZ; HUYSMANS, EVA; KAPRELI, ELENI; LUNDBERG, MARI; MALFLIET, ANNELEEN; FILHO, NEY MEZIAT; REIS, FELIPE J J; VOOGT, LENNARD; ZIMNEY, KORY; SMEETS, ROB; MORLION, BART; DE VLAM, KURT; GEORGE, STEVEN Z","BIONDI, WELLINGTON FERNANDO DE PAES; TOZZO, MARCELA CAMARGO; REIS, FELIPE JOSÉ JANDRE DOS; HOTTA, GISELE HARUMI; ALAITI, RAFAEL KRASIC; OLIVEIRA, ANAMARIA SIRIANI DE","BRIGGS, ANDREW M; CHUA, JASON; CROSS, MARITA; AHMAD, NIGHAT MIR; FINUCANE, LAURA; JOSHIPURA, MANJUL; KALLA, ASGAR A; MARCH, LYN; MOSCOGIURI, FEDERICO; REIS, FELIPE J.J.; SARFRAZ, SHABNUM; SHARMA, SAURAB; SORIANO, ENRIQUE R; SLATER, HELEN","PASQUALOTTO, LUÍSA; DRIUSSO, PATRICIA; DOS REIS, FELIPE JOSÉ JANDRE; RODRIGUES, JESSICA CORDEIRO; CATAI, CAMILA CHIAZUTO; RICCETTO, CASSIO; JORGE, CRISTINE HOMSI; BOTELHO, SIMONE","REIS, FELIPE J.J.; CARVALHO, MATHEUS BARTHOLAZZI LUGÃO DE; NEVES, GABRIELA DE ASSIS; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY","TOZZO, MARCELA CAMARGO; REIS, FELIPE JOSÉ JANDRE DOS; ANSANELLO, WALTER; MEULDERS, ANN; VLAEYEN, JOHAN W.S; OLIVEIRA, ANAMARIA SIRIANI DE","NIJS, JO; KOSEK, EVA; CHIAROTTO, ALESSANDRO; COOK, CHAD; DANNEELS, LIEVEN A; FERNÁNDEZ-DE-LAS-PEÑAS, CÉSAR; HODGES, PAUL W; KOES, BART; LOUW, ADRIAAN; OSTELO, RAYMOND; SCHOLTEN-PEETERS, GWENDOLYNE G M; STERLING, MICHELE; ALKASSABI, OTHMAN; ALSOBAYEL, HANA; BEALES, DARREN; BILIKA, PARASKEVI; CLARK, JACQUI R; DE BAETS, LIESBET; DEMOULIN, CHRISTOPHE; DE ZOETE, RUTGER M J; ELMA, ÖMER; GUTKE, ANNELIE; HANAFI, RIKARD; HOTZ BOENDERMAKER, SABINA; HUYSMANS, EVA; KAPRELI, ELENI; LUNDBERG, MARI; MALFLIET, ANNELEEN; MEZIAT FILHO, NEY; REIS, FELIPE J J; VOOGT, LENNARD; ZIMNEY, KORY; SMEETS, ROB; MORLION, BART; DE VLAM, KURT; GEORGE, STEVEN Z","RANZATTO, AMANDA DUTRA DA SILVA; CHAVES, THAIS CRISTINA; MARTINS, MARCELLA NOBRE; MOTTA, DIOGO PEREIRA; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE J.J","ÓRDENES MORA, JOSÉ ALFREDO; ALMEIDA-TERASSI, LAIZA MOURA; AHUMADA WARTEMBERG, MANUEL; J. J","REIS, FELIPE J.J.; BONFIM, IGOR DA SILVA; CORRÊA, LETICIA AMARAL; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; ALMEIDA, RENATO SANTOS DE","BRIGGS, ANDREW M; CHUA, JASON; CROSS, MARITA; AHMAD, NIGHAT MIR; FINUCANE, LAURA; HAQ, SYED ATIQUL; JOSHIPURA, MANJUL; KALLA, ASGAR ALI; MARCH, LYN; MOSCOGIURI, FEDERICO; REIS, FELIPE J J; SARFRAZ, SHABNUM; SHARMA, SAURAB; SORIANO, ENRIQUE R; SLATER, HELEN","ÓRDENES-MORA, JOSÉ ALFREDO; ALMEIDA-TERASSI, LAIZA MOURA; AHUMADA WARTEMBERG, MANUEL; REIS, FELIPE J.J","REIS, FELIPE J.J.; BITTENCOURT, JULIANA VALENTIM; CALESTINI, LUCAS; DE SÁ FERREIRA, ARTHUR; MEZIAT-FILHO, NEY; NOGUEIRA, LEANDRO C.","BARONI, MARINA P.; HESPANHOL, LUIZ; MIYAMOTO, GISELA C.; DANIEL, CHRISTIANE R.; FERNANDES, LÍVIA G.; DOS REIS, FELIPE J. J.; PATE, JOSHUA W.; SARAGIOTTO, BRUNO T.","DIAS, PAULA RENATA CONCEIÇÃO DE OLIVEIRA; BITTENCOURT, JULIANA VALENTIM; RIO, JÉSSICA PINTO MARTINS DO; REIS, FELIPE JOSÉ JANDRE DOS; OLIVEIRA, LAURA ALICE SANTOS DE; NOGUEIRA, LEANDRO ALBERTO CALAZANS","NOGUEIRA CARRER, HELEN CRISTINA; LIMA, THAMIRIS COSTA DE; GEORGE, STEVEN Z; REIS, FELIPE JOSÉ JANDRE DOS; DIAS, DEISE LILIAN COSTA; CAMPANHA, BIANCA EMANUELLI SAES; CHAVES, THAÍS CRISTINA","ALONSO, THAMIRIS PRAZERES; SANTOS, RAIANY PIRES DOS; CORREIA, IGOR MACEDO TAVARES; NOGUEIRA, LEANDRO ALBERTO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE JOSÉ","VAN WILGEN, C. PAUL; UCLES'JUAREZ, RUBEN; KRUTKO, DENIS; LI, YIJUN; POLLI, ANDREA; SYED, ANWAR; ZAMPESE, STEFANO; REIS, FELIPE J. J.; DE ZEEUW, JANINE","THOMES, CAROLINE RODRIGUES; GONÇALVES PERES, CARLOS VAGNER; TOTOLLA, MARYELLEN ALMONFREY; BARROS, LILIANA APARECIDA PIMENTA DE; ROSETTI, ELIZABETH PIMENTEL; COSTA, LEONARDO OLIVEIRA PENA; BUTINI OLIVEIRA, LUCIANA; REIS, FELIPE JOSÉ JANDRE DOS; SANGLARD, LUCIANA FARIA","JANDRE REIS, FELIPE JOSÉ; DE CASTRO BRASIL PINHEIRO, CLARISSA; MARTIN BANDEIRA, PÂMELA; GASPAR FERNANDES, LÍVIA; TIROTTI SARAGIOTTO, BRUNO","BITTENCOURT, JULIANA VALENTIM; RIO, JÉSSICA PINTO MARTINS DO; CORRÊA, LETICIA AMARAL; REIS, FELIPE JOSÉ JANDRE DOS; FERREIRA, ARTHUR DE SÁ; NOGUEIRA, LEANDRO ALBERTO CALAZANS","ANSANELLO, WALTER; REIS, FELIPE JOSÉ JANDRE; TOZZO, MARCELA CAMARGO; ZATITI, SALOMÃO CHADE ASSAN; MEULDERS, ANN; VLAEYEN, JOHAN W S; DE OLIVEIRA, ANAMARIA SIRIANI","REIS, FELIPE; PALERMO, TONYA MIZELL; ACALANTIS, LOUISE; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; LOUW, ADRIAAN; ICKMANS, KELLY","HOTTA, GISELE HARUMI; OLIVEIRA, ANAMARIA SIRIANI DE; ALAITI, RAFAEL KRASIC; REIS, FELIPE JOSÉ JANDRE DOS","CASTRO, JULIA; CORREIA, LUIS; DONATO, BRUNO DE SOUSA; ARRUDA, BRUNO; AGULHARI, FELIPE; PELLEGRINI, MARINA JACOBUCCI; BELACHE, FABIANA TERRA CUNHA; DE SOUZA, CÍNTIA PEREIRA; FERNANDEZ, JESSICA; NOGUEIRA, LEANDRO ALBERTO CALAZANS; REIS, FELIPE JOSÉ JANDRE; FERREIRA, ARTHUR DE SÁ; MEZIAT-FILHO, NEY","MEZIAT-FILHO, NEY; GRASSER, TATIANA; CORREIA, IGOR; REIS, FELIPE J J","BRIGGS, ANDREW M; JORDAN, JOANNE E; SHARMA, SAURAB; YOUNG, JAMES J; CHUA, JASON; FOSTER, HELEN E; HAQ, SYED ATIQUL; HUCKEL SCHNEIDER, CARMEN; JAIN, ANIL; JOSHIPURA, MANJUL; KALLA, ASGAR ALI; KOPANSKY-GILES, DEBORAH; MARCH, LYN; REIS, FELIPE J J; REYES, KATHERINE ANN V; SORIANO, ENRIQUE R; SLATER, HELEN","RIO, JÉSSICA PINTO MARTINS DO; BITTENCOURT, JULIANA VALENTIM; CORRÊA, LETICIA AMARAL; FREYNHAGEN, RAINER; REIS, FELIPE JOSÉ JANDRE DOS; MELO, TAMIRIS BARBOSA DE; GALACE, DIEGO; NOGUEIRA, LEANDRO ALBERTO CALAZANS","REIS, FELIPE J.J.; NIJS, JO; PARKER, ROMY; SHARMA, SAURAB; WIDEMAN, TIMOTHY H.","ANSANELLO, WALTER; DOS REIS, FELIPE JOSÉ JANDRE; TOZZO, MARCELA CAMARGO; ZATITI, SALOMÃO CHADE ASSAN; MEULDERS, ANN; VLAEYEN, JOHAN W S; DE OLIVEIRA, ANAMARIA SIRIANI","MENTEN, LAURA A.; FRANCO, KATHERINNE F. M.; FRANCO, YURI R. S.; MIYAMOTO, GISELA C.; REIS, FELIPE J. J.; CABRAL, CRISTINA M. N.","SHRAIM, MUATH A.; SLUKA, KATHLEEN A.; STERLING, MICHELE; ARENDT-NIELSEN, LARS; ARGOFF, CHARLES; BAGRAITH, KARL S.; BARON, RALF; BRISBY, HELENA; CARR, DANIEL B.; CHIMENTI, RUTH L.; COURTNEY, CAROL A.; CURATOLO, MICHELE; DARNALL, BETH D.; FORD, JON J.; GRAVEN-NIELSEN, THOMAS; KOLSKI, MELISSA C.; KOSEK, EVA; LIEBANO, RICHARD E.; MERKLE, SHANNON L.; PARKER, ROMY; REIS, FELIPE J. J.; SMART, KEITH; SMEETS, ROB J. E. M.; SVENSSON, PETER; THOMPSON, BRONWYN L.; TREEDE, ROLF-DETLEF; USHIDA, TAKAHIRO; WILLIAMSON, OWEN D.; HODGES, PAUL W.","DRIUSSO, PATRICIA; REIS, FELIPE JOSÉ JANDRE DOS; RODRIGUES, JESSICA CORDEIRO; PASQUALOTTO, LUÍSA; CATAI, CAMILA CHIAZUTO; MASCARENHAS, LILIAN ROSE; BOTELHO, SIMONE; JORGE, CRISTINE HOMSI","ICKMANS, KELLY; RHEEL, EMMA; REZENDE, JULIANA; REIS, FELIPE JOSÉ","LAHOUSSE, ASTRID; ROOSE, EVA; LEYSEN, LAURENCE; YILMAZ, SEVILAY TÜMKAYA; MOSTAQIM, KENZA; REIS, FELIPE; RHEEL, EMMA; BECKWÉE, DAVID; NIJS, JO","SOARES, LARISSA O.; FERREIRA, GIOVANNI E.; COSTA, LEONARDO O. P.; NOGUEIRA, LEANDRO C.; MEZIAT-FILHO, NEY; REIS, FELIPE J. J","VALENTIM BITTENCOURT, JULIANA; AMARAL CORRÊA, LETICIA; CLITON BEZERRA, MÁRCIA; JANDRE DOS REIS, FELIPE JOSÉ; DE LUCA, KATIE; ALBERTO CALAZANS NOGUEIRA, LEANDRO","ALAITI, RAFAEL KRASIC; Reis, F. J. J","RODRIGUES, JÉSSICA CORDEIRO; AVILA, MARIANA ARIAS; DOS REIS, FELIPE JOSE JANDRE; CARLESSI, ROBERTA MORAES; GODOY, AMANDA GARCIA; ARRUDA, GUILHERME TAVARES; DRIUSSO, PATRICIA","SANTOS, RAIANY PIRES; ALONSO, THAMIRES PRAZERES; CORREIA, IGOR MACEDO TAVARES; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE J.J","BITTENCOURT, JULIANA VALENTIM; BEZERRA, MÁRCIA CLITON; PINA, MÔNICA ROTONDO; REIS, FELIPE JOSÉ JANDRE; DE SÁ FERREIRA, ARTHUR; NOGUEIRA, LEANDRO ALBERTO CALAZANS","CORRÊA, LETICIA AMARAL; MATHIESON, STEPHANIE; MEZIAT-FILHO, NEY ARMANDO DE MELLO; REIS, FELIPE JOSÉ; FERREIRA, ARTHUR DE SÁ; NOGUEIRA, LEANDRO ALBERTO CALAZANS","BONFIM, IGOR DA SILVA; CORRÊA, LETICIA AMARAL; NOGUEIRA, LEANDRO ALBERTO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE JOSÉ JANDRE; DE ALMEIDA, RENATO SANTOS","CORREIA, IGOR MACEDO TAVARES; FERREIRA, ARTHUR DE SÁ; FERNANDEZ, JESSICA; REIS, FELIPE JOSÉ JANDRE; NOGUEIRA, LEANDRO ALBERTO CALAZANS; MEZIAT-FILHO, NEY","CHAVES, ANNA C. S.; REIS, FELIPE J. J.; BANDEIRA, PAMELA M.; FERNANDES, ORLANDO; ARRUDA SANCHEZ, TIAGO","SANCHEZ, TIAGO ARRUDA; RIZZO DUARTE DE CARVALHO, JULIANA; RAMOS, LUCAS REGO; DA FONSECA, LEA MIRIAM BARBOSA; GOMES, MARIA KATIA; JANDRE DOS REIS, FELIPE JOSÉ; GASPARETTO, EMERSON LEANDRO","CLITON BEZERRA, MÁRCIA; VALENTIM BITTENCOURT, JULIANA; REIS, FELIPE JOSÉ JANDRE; DE ALMEIDA, RENATO SANTOS; MEZIAT-FILHO, NEY ARMANDO MELLO; NOGUEIRA, LEANDRO ALBERTO CALAZANS","REIS, F.J.J.; MEZIAT-FILHO, N.; SOARES, R.J.; CORREIA, L.C.L.","BARBOSA, AMANDA MATIAS; JOSÉ-JANDRE DOS REIS, FELIPE; CASEIRO, MARÍLIA; BARBERO, MARCO; FALLA, DEBORAH; SIRIANI DE OLIVEIRA, ANAMARIA","ARAUJO, GABRIELA ANDRADE; CORREIA, LUIS CLAUDIO LEMOS; SIQUEIRA, JULIA RODRIGUES; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; COSTA, LEONARDO OLIVEIRA PENA; REIS, FELIPE J","BITTENCOURT, JULIANA VALENTIM; DE MELO MAGALHÃES AMARAL, ANA CAROLINA; RODRIGUES, PEDRO VIDINHA; CORRÊA, LETICIA AMARAL; SILVA, BRUNO MOREIRA; REIS, FELIPE JOSÉ JANDRE; NOGUEIRA, LEANDRO ALBERTO CALAZANS","MARTINS, MARCELLA NOBRE; BANDEIRA, PAMELA MARTIN; MEZIAT-FILHO, NEY; NOGUEIRA, LEANDRO CALAZANS; REIS, FELIPE JOSÉ JANDRE DOS","FIORATTI, IURI; MIYAMOTO, GISELA CRISTIANE; FANDIM, JUNIOR VITORINO; RIBEIRO, CAMILA PEREIRA PONTES; BATISTA, GEOVANA DOMINGUES; FREITAS, GABRIELLA EVANGELISTA; PALOMO, ANDRESSA SANTOS; REIS, FELIPE JOSÉ JANDRÉ DOS; COSTA, LEONARDO OLIVEIRA PENA; MAHER, CHRISTOPHER G; SARAGIOTTO, BRUNO TIROTTI","BRIGGS, ANDREW M; HUCKEL SCHNEIDER, CARMEN; SLATER, HELEN; JORDAN, JOANNE E; PARAMBATH, SARIKA; YOUNG, JAMES J; SHARMA, SAURAB; KOPANSKY-GILES, DEBORAH; MISHRRA, SWATEE; AKESSON, KRISTINA E; ALI, NUZHAT; BELTON, JOLETTA; BETTERIDGE, NEIL; BLYTH, FIONA M; BROWN, RICHARD; DEBERE, DEMELASH; DREINHÖFER, KARSTEN E; FINUCANE, LAURA; FOSTER, HELEN E; GIMIGLIANO, FRANCESCA; HALDEMAN, SCOTT; HAQ, SYED A; HORGAN, BEN; JAIN, ANIL; JOSHIPURA, MANJUL; KALLA, ASGAR A; LOTHE, JAKOB; MATSUDA, SHUICHI; MOBASHERI, ALI; MWANIKI, LILLIAN; NORDIN, MARGARETA C; PATTISON, MARILYN; REIS, FELIPE J J; SORIANO, ENRIQUE R; TICK, HEATHER; WADDELL, JAMES; WIEK, DIETER; WOOLF, ANTHONY D; MARCH, LYN","BANDEIRA, PÂMELA MARTIN; DOS REIS, FELIPE JOSÉ JANDRE; MUNIZ, FERNANDA DONATO NÓBREGA; CHAVES, ANNA CAROLINA DA SILVA; JUNIOR, ORLANDO FERNANDES; SANCHEZ, TIAGO ARRUDA","BANDEIRA, PAMELA M.; REIS, FELIPE J.J.; SEQUEIRA, VANESSA C.C.; CHAVES, ANNA C.S.; FERNANDES, ORLANDO; ARRUDA-SANCHEZ, TIAGO","DOS SANTOS, DESIREE ALVES; KENEDI, MARIA DIAS TORRES; JANDRE DOS REIS, FELIPE JOSÉ; LEDO ALVES DA CUNHA, ANTONIO JOSÉ; GOMES, MARIA KÁTIA","FARHAT, GABRIEL; REIS, FELIPE JOSÉ JANDRE; MEZIAT-FILHO, NEY","RODRIGUES, PEDRO TEIXEIRA VIDINHA; CORRÊA, LETICIA AMARAL; REIS, FELIPE JOSÉ JANDRE; MEZIAT-FILHO, NEY ARMANDO; SILVA, BRUNO MOREIRA; NOGUEIRA, LEANDRO ALBERTO CALAZANS","SOUZA, MAYARA PAIVA; BANDEIRA, PAMELA MARTIN; MARINS, MARCELLA DE SOUZA; SANTOS, DAIANE LOPES DOS; NOGUEIRA, LEANDRO ALBERTO CALAZANS; MEZIAT-FILHO, NEY ARMANDO; REIS, FELIPE JOSÉ JANDRE DOS","FERRO MOURA FRANCO, KATHERINNE; LENOIR, DORINE; SANTOS FRANCO, YURI RAFAEL; JANDRE REIS, FELIPE JOSÉ; NUNES CABRAL, CRISTINA MARIA; MEEUS, MIRA","DE OLIVEIRA LIMA, LÍVIA; SARAGIOTTO, BRUNO T; COSTA, LEONARDO OLIVEIRA PENA; NOGUEIRA, LEANDRO CALAZANS; MEZIAT-FILHO, NEY; REIS, FELIPE J J","VENDRUSCULO-FANGEL, LETICIA MEDA; FANGEL, RENAN; VIEIRA DE SOUSA NETO, IVO; NOBREGA, OTAVIO TOLEDO; DOS REIS, FELIPE JOSÉ JANDRE; DURIGAN, JOÃO LUIZ QUAGLIOTI; DE CASSIA MARQUETI, RITA","REIS, FELIPE J.J.; FERNANDES, LÍVIA G.; SARAGIOTTO, BRUNO T.","CASEIRO, MARÍLIA; REIS, FELIPE JOSÉ JANDRE DOS; BARBOSA, AMANDA MATIAS; BARBERO, MARCO; FALLA, DEBORAH; OLIVEIRA, ANAMARIA SIRIANI DE"],["Brazilian Journal of Physical Therapy","JOURNAL OF PAIN","PHYSICAL THERAPY","PAIN","PAIN","Clinical Journal Of Pain","Brazilian Journal of Physical Therapy","Musculoskeletal Science and Practice","JOURNAL OF BODYWORK AND MOVEMENT THERAPIES","Musculoskeletal Science and Practice","JOURNAL OF ORTHOPAEDIC & SPORTS PHYSICAL THERAPY","European Journal Of Physiotherapy","Brazilian Journal of Physical Therapy","TEACHING AND LEARNING IN MEDICINE","Musculoskeletal Science and Practice","Brazilian Journal of Pain","Brazilian Journal of Physical Therapy","Scandinavian Journal Of Pain","Brazilian Journal of Physical Therapy","ANNALS OF THE RHEUMATIC DISEASES","Musculoskeletal Science and Practice","Lancet Rheumatology","Brazilian Journal Of Pain","Japanese Journal of Chiropractic Science","INTERNATIONAL UROGYNECOLOGY JOURNAL","Musculoskeletal Science and Practice","European Journal Of Physiotherapy","Lancet Rheumatology","Musculoskeletal Science and Practice","MEDWAVE","Musculoskeletal Science and Practice","BMJ GLOBAL HEALTH","MEDWAVE","Musculoskeletal Science and Practice","BMC MUSCULOSKELETAL DISORDERS","Brazilian Journal Of Pain","BMJ Open","Brazilian Journal Of Pain","Pain Practice","JOURNAL OF EVIDENCE-BASED MEDICINE","CADERNOS ESP (ONLINE)","Brazilian Journal Of Pain","PHYSICAL THERAPY","Brazilian Journal of Physical Therapy","Brazilian Journal Of Pain","PAIN","RHEUMATOLOGY","Health Policy and Planning","BRAZILIAN JOURNAL OF ANESTHESIOLOGY","Brazilian Journal of Physical Therapy","PHYSICAL THERAPY","Pain Practice","PAIN","Journal of Evidence-Based Healthcare","Archives of Physiotherapy","Journal of Clinical Medicine","Scandinavian Journal Of Pain","BRAZILIAN JOURNAL OF PAIN","INTERNATIONAL JOURNAL OF SPORTS PHYSICAL THERAPY","BMC Womens Health","Brazilian Journal of Physical Therapy","Archives of Physiotherapy","Brazilian Journal of Physical Therapy","Brazilian Journal of Physical Therapy","SPINE","Scandinavian Journal Of Pain","STIGMA AND HEALTH","JOINT BONE SPINE","Physiotherapy","Musculoskeletal Science and Practice","Bmj Evidence-Based Medicine","Archives of Physiotherapy","Brazilian Journal Of Pain","JMIR Formative Research","BMJ GLOBAL HEALTH","CLINICAL JOURNAL OF PAIN","Scandinavian Journal Of Pain","Leprosy Review","SPINE","SPINE","Brazilian Journal Of Pain","EUROPEAN JOURNAL OF PAIN","PHYSICAL THERAPY","Modern Rheumatology","Health Policy and Technology","Musculoskeletal Science and Practice"],["<a href=\"https://doi.org/10.1016/j.bjpt.2025.101262\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2025.101262<\/a>","<a href=\"https://doi.org/10.1016/j.jpain.2025.106177\" target=\"_blank\" rel=\"noopener\">10.1016/j.jpain.2025.106177<\/a>","<a href=\"https://doi.org/10.1093/ptj/pzag029\" target=\"_blank\" rel=\"noopener\">10.1093/ptj/pzag029<\/a>","<a href=\"https://doi.org/10.1097/j.pain.0000000000003979\" target=\"_blank\" rel=\"noopener\">10.1097/j.pain.0000000000003979<\/a>","","","<a href=\"https://doi.org/10.1016/j.bjpt.2025.101258\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2025.101258<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2025.103271\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2025.103271<\/a>","<a href=\"https://doi.org/10.1016/j.jbmt.2024.12.035\" target=\"_blank\" rel=\"noopener\">10.1016/j.jbmt.2024.12.035<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2024.103244\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2024.103244<\/a>","<a href=\"https://doi.org/10.2519/jospt.2025.13418\" target=\"_blank\" rel=\"noopener\">10.2519/jospt.2025.13418<\/a>","<a href=\"https://doi.org/10.1080/21679169.2025.2497780\" target=\"_blank\" rel=\"noopener\">10.1080/21679169.2025.2497780<\/a>","<a href=\"https://doi.org/10.1016/j.bjpt.2025.101192\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2025.101192<\/a>","<a href=\"https://doi.org/10.1080/10401334.2025.2574314\" target=\"_blank\" rel=\"noopener\">10.1080/10401334.2025.2574314<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2025.103259\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2025.103259<\/a>","<a href=\"https://doi.org/10.63231/2595-0118.20250003-pt\" target=\"_blank\" rel=\"noopener\">10.63231/2595-0118.20250003-pt<\/a>","<a href=\"https://doi.org/10.1016/j.bjpt.2025.101197\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2025.101197<\/a>","<a href=\"https://doi.org/10.1515/sjpain-2023-0086\" target=\"_blank\" rel=\"noopener\">10.1515/sjpain-2023-0086<\/a>","","","<a href=\"https://doi.org/10.1016/j.msksp.2024.103182\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2024.103182<\/a>","<a href=\"https://doi.org/10.1016/s2665-9913(24)00130-9\" target=\"_blank\" rel=\"noopener\">10.1016/s2665-9913(24)00130-9<\/a>","<a href=\"https://doi.org/10.5935/2595-0118.20240016-en\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20240016-en<\/a>","<a href=\"https://doi.org/10.2767/321337\" target=\"_blank\" rel=\"noopener\">10.2767/321337<\/a>","<a href=\"https://doi.org/10.1007/s00192-024-05828-x\" target=\"_blank\" rel=\"noopener\">10.1007/s00192-024-05828-x<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2024.103184\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2024.103184<\/a>","<a href=\"https://doi.org/10.1080/21679169.2024.2359968\" target=\"_blank\" rel=\"noopener\">10.1080/21679169.2024.2359968<\/a>","","<a href=\"https://doi.org/10.1016/j.msksp.2024.103162\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2024.103162<\/a>","<a href=\"https://doi.org/10.5867/medwave.2024.08.2999\" target=\"_blank\" rel=\"noopener\">10.5867/medwave.2024.08.2999<\/a>","","","<a href=\"https://doi.org/10.5867/medwave.2023.10.2713\" target=\"_blank\" rel=\"noopener\">10.5867/medwave.2023.10.2713<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2023.102788\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2023.102788<\/a>","<a href=\"https://doi.org/10.1186/s12891-023-06360-7\" target=\"_blank\" rel=\"noopener\">10.1186/s12891-023-06360-7<\/a>","<a href=\"https://doi.org/10.5935/2595-0118.20230032-pt\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20230032-pt<\/a>","<a href=\"https://doi.org/10.1136/bmjopen-2022-066199\" target=\"_blank\" rel=\"noopener\">10.1136/bmjopen-2022-066199<\/a>","<a href=\"https://doi.org/10.5935/2595-0118.20220069-pt\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20220069-pt<\/a>","<a href=\"https://doi.org/10.1111/papr.13339\" target=\"_blank\" rel=\"noopener\">10.1111/papr.13339<\/a>","<a href=\"https://doi.org/10.1111/jebm.12513\" target=\"_blank\" rel=\"noopener\">10.1111/jebm.12513<\/a>","","<a href=\"https://doi.org/10.5935/2595-0118.20230003-en\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20230003-en<\/a>","<a href=\"https://doi.org/10.1093/ptj/pzad101\" target=\"_blank\" rel=\"noopener\">10.1093/ptj/pzad101<\/a>","","<a href=\"https://doi.org/10.5935/2595-0118.20220015\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20220015<\/a>","<a href=\"https://doi.org/10.1097/j.pain.0000000000002644\" target=\"_blank\" rel=\"noopener\">10.1097/j.pain.0000000000002644<\/a>","<a href=\"https://doi.org/10.1093/rheumatology/keac642\" target=\"_blank\" rel=\"noopener\">10.1093/rheumatology/keac642<\/a>","<a href=\"https://doi.org/10.1093/heapol/czac061\" target=\"_blank\" rel=\"noopener\">10.1093/heapol/czac061<\/a>","<a href=\"https://doi.org/10.1016/j.bjane.2021.06.013\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjane.2021.06.013<\/a>","<a href=\"https://doi.org/10.1016/j.bjpt.2022.100442\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2022.100442<\/a>","<a href=\"https://doi.org/10.1093/ptj/pzab268\" target=\"_blank\" rel=\"noopener\">10.1093/ptj/pzab268<\/a>","<a href=\"https://doi.org/10.1111/papr.13153\" target=\"_blank\" rel=\"noopener\">10.1111/papr.13153<\/a>","<a href=\"https://doi.org/10.1097/j.pain.0000000000002577\" target=\"_blank\" rel=\"noopener\">10.1097/j.pain.0000000000002577<\/a>","<a href=\"https://doi.org/10.17267/2675-021xevidence.2022.e4354\" target=\"_blank\" rel=\"noopener\">10.17267/2675-021xevidence.2022.e4354<\/a>","<a href=\"https://doi.org/10.1186/s40945-022-00151-4\" target=\"_blank\" rel=\"noopener\">10.1186/s40945-022-00151-4<\/a>","<a href=\"https://doi.org/10.3390/jcm11010195\" target=\"_blank\" rel=\"noopener\">10.3390/jcm11010195<\/a>","<a href=\"https://doi.org/10.1515/sjpain-2021-0096\" target=\"_blank\" rel=\"noopener\">10.1515/sjpain-2021-0096<\/a>","<a href=\"https://doi.org/10.5935/2595-0118.20220031-pt\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20220031-pt<\/a>","","","<a href=\"https://doi.org/10.1016/j.bjpt.2022.100389\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2022.100389<\/a>","<a href=\"https://doi.org/10.1186/s40945-022-00129-2\" target=\"_blank\" rel=\"noopener\">10.1186/s40945-022-00129-2<\/a>","<a href=\"https://doi.org/10.1016/j.bjpt.2022.100413\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2022.100413<\/a>","<a href=\"https://doi.org/10.1016/j.bjpt.2021.07.001\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2021.07.001<\/a>","<a href=\"https://doi.org/10.1097/brs.0000000000003854\" target=\"_blank\" rel=\"noopener\">10.1097/brs.0000000000003854<\/a>","<a href=\"https://doi.org/10.1515/sjpain-2020-0132\" target=\"_blank\" rel=\"noopener\">10.1515/sjpain-2020-0132<\/a>","<a href=\"https://doi.org/10.1037/sah0000278\" target=\"_blank\" rel=\"noopener\">10.1037/sah0000278<\/a>","<a href=\"https://doi.org/10.1016/j.jbspin.2020.105127\" target=\"_blank\" rel=\"noopener\">10.1016/j.jbspin.2020.105127<\/a>","<a href=\"https://doi.org/10.1016/j.physio.2021.03.003\" target=\"_blank\" rel=\"noopener\">10.1016/j.physio.2021.03.003<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2021.102364\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2021.102364<\/a>","<a href=\"https://doi.org/10.1136/bmjebm-2020-111397\" target=\"_blank\" rel=\"noopener\">10.1136/bmjebm-2020-111397<\/a>","<a href=\"https://doi.org/10.1186/s40945-020-00095-7\" target=\"_blank\" rel=\"noopener\">10.1186/s40945-020-00095-7<\/a>","<a href=\"https://doi.org/10.5935/2595-0118.20210023\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20210023<\/a>","<a href=\"https://doi.org/10.2196/35743\" target=\"_blank\" rel=\"noopener\">10.2196/35743<\/a>","<a href=\"https://doi.org/10.1136/bmjgh-2021-006045\" target=\"_blank\" rel=\"noopener\">10.1136/bmjgh-2021-006045<\/a>","<a href=\"https://doi.org/10.1097/ajp.0000000000000953\" target=\"_blank\" rel=\"noopener\">10.1097/ajp.0000000000000953<\/a>","<a href=\"https://doi.org/10.1515/sjpain-2021-0006\" target=\"_blank\" rel=\"noopener\">10.1515/sjpain-2021-0006<\/a>","<a href=\"https://doi.org/10.47276/lr.92.2.114\" target=\"_blank\" rel=\"noopener\">10.47276/lr.92.2.114<\/a>","<a href=\"https://doi.org/10.1097/brs.0000000000004238\" target=\"_blank\" rel=\"noopener\">10.1097/brs.0000000000004238<\/a>","<a href=\"https://doi.org/10.1097/brs.0000000000003962\" target=\"_blank\" rel=\"noopener\">10.1097/brs.0000000000003962<\/a>","<a href=\"https://doi.org/10.5935/2595-0118.20210016\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20210016<\/a>","<a href=\"https://doi.org/10.1002/ejp.1666\" target=\"_blank\" rel=\"noopener\">10.1002/ejp.1666<\/a>","<a href=\"https://doi.org/10.1093/ptj/pzab167\" target=\"_blank\" rel=\"noopener\">10.1093/ptj/pzab167<\/a>","<a href=\"https://doi.org/10.1093/mr/roab027\" target=\"_blank\" rel=\"noopener\">10.1093/mr/roab027<\/a>","<a href=\"https://doi.org/10.1016/j.hlpt.2021.100577\" target=\"_blank\" rel=\"noopener\">10.1016/j.hlpt.2021.100577<\/a>","<a href=\"https://doi.org/10.1016/j.msksp.2021.102447\" target=\"_blank\" rel=\"noopener\">10.1016/j.msksp.2021.102447<\/a>"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Título<\/th>\n      <th>Autores<\/th>\n      <th>Veículo<\/th>\n      <th>DOI<\/th>\n      <th>Docente(s) do programa<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Título","targets":1},{"name":"Autores","targets":2},{"name":"Veículo","targets":3},{"name":"DOI","targets":4},{"name":"Docente(s) do programa","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes dos docentes, 2021–2028. Selo "revisar": autor e título separados por heurística.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="livro">
+          <div class="card-header">
+            <span>Livro</span>
+            <span class="badge text-bg-light fw-normal">4 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-0bb08a7f474fb4332a20" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-0bb08a7f474fb4332a20">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2025,2025,2023,2021],["Inteligência Artificial na Fisioterapia Traumato-Ortopédica: Conceitos, Aplicações e Desafios","Inteligência Artificial na Pós-Graduação: Uso Ético e Responsável, ed.1","Prefácio","Prática Baseada em Evidências na Fisioterapia"],["SA, J. N. B.; REIS, F. J. J","REIS, FELIPE J.J.; SILVA JUNIOR, J. R.; MACIEL, P. M. C.","Felipe J. J. Reis","REIS, FELIPE J J; COSTA, L. O. P.; ARAUJO, G. A.; SIQUEIRA, J. R.; FIORATTI, I.; NITSZCHE, R.; SARAGIOTTO, BRUNO T."],["Programa de Atualização em Fisioterapia Traumato-Ortopédica",", 2025","Métodos e Técnicas de Avaliação em Dor Crônica: Abordagem Prática","Programa de Atualização PROFISIO"],["","","",""],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Título<\/th>\n      <th>Autores<\/th>\n      <th>Veículo<\/th>\n      <th>DOI<\/th>\n      <th>Docente(s) do programa<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Título","targets":1},{"name":"Autores","targets":2},{"name":"Veículo","targets":3},{"name":"DOI","targets":4},{"name":"Docente(s) do programa","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes dos docentes, 2021–2028. Selo "revisar": autor e título separados por heurística.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5" id="partitura">
+          <div class="card-header">
+            <span>Partitura</span>
+            <span class="badge text-bg-light fw-normal">0 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div class="vazio">
+              <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M121 32C91.6 32 66 52 58.9 80.5L1.9 308.4C.6 313.5 0 318.7 0 323.9V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V323.9c0-5.2-.6-10.4-1.9-15.5l-57-227.9C446 52 420.4 32 391 32H121zm0 64H391l48 192H387.8c-12.1 0-23.2 6.8-28.6 17.7l-14.3 28.6c-5.4 10.8-16.5 17.7-28.6 17.7H195.8c-12.1 0-23.2-6.8-28.6-17.7l-14.3-28.6c-5.4-10.8-16.5-17.7-28.6-17.7H73L121 96z"/></svg>
+               
+              Nenhum registro nos currículos lidos.
+            </div>
+          </div>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="trabalho-em-anais">
+          <div class="card-header">
+            <span>Trabalho em anais</span>
+            <span class="badge text-bg-light fw-normal">2 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-a957cf73d2b6b895a8ef" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-a957cf73d2b6b895a8ef">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2025,2025],["CRENÇAS E PERCEPÇÕES RELACIONADAS À EXPERIÊNCIA DE MULHERES COM DOR ASSOCIADA AO INTERCURSO SEXUAL: UM ESTUDO QUALITATIVO","EXISTE UM APP PARA SUA DOR: ANÁLISE CRÍTICA DOS APLICATIVOS (APPS) MÓVEIS PARA DOR DISPONÍVEIS NO BRASIL"],["SANTOS, A. A.; REIS, FELIPE J.J","REIS, FELIPE J.J.; FAVRAT, C. M. N."],["Congresso Brasileiro da Associação Brasileira de Fisioterapia Traumato-Ortopédica - ABRAFITO, Aracajú","Congresso Brasileiro da Associação Brasileira de Fisioterapia Traumato-Ortopédica - ABRAFITO, Aracajú"],["",""],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Título<\/th>\n      <th>Autores<\/th>\n      <th>Veículo<\/th>\n      <th>DOI<\/th>\n      <th>Docente(s) do programa<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Título","targets":1},{"name":"Autores","targets":2},{"name":"Veículo","targets":3},{"name":"DOI","targets":4},{"name":"Docente(s) do programa","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes dos docentes, 2021–2028. Selo "revisar": autor e título separados por heurística.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="traducao">
+          <div class="card-header">
+            <span>Tradução</span>
+            <span class="badge text-bg-light fw-normal">21 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-f003b678aeec4b74a99c" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-f003b678aeec4b74a99c">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2024,2023,2022,2021],["Acesso a Analgésicos Opioides em Países de Baixa e Média Renda","Adaptação de Diretrizes Globais de Dor para Contextos Locais: Estratégias para Países de Baixa e Média Renda","Avançando o Entendimento e a Ação sobre os Determinantes Sociais da Saúde para Pessoas com Dor","Campanha da World Physical Therapy","Currículos de Educação em Dor para Contextos de Países de Baixa e Média Renda: Dois Modelos para o Fortalecimento de Capacidades","Definindo Prioridades de Pesquisa Clínica em Dor em Contextos de Baixa e Média Renda","Desafios e Oportunidades para Pesquisas Fundamentais de Alta Qualidade sobre Dor em Países e Contextos de Baixa Renda","Desafios no Tratamento da Dor em Contextos de Baixa Renda e Estratégias para Melhora","Dor em Populações Refugiadas e Deslocadas","Dor em Povos Indígenas de Países Colonizados","Dor Orofacial em Contextos de Baixa e Média Renda","Educação para o Manejo da Dor em Contextos de Baixa e Média Renda","Implementação de Serviços de Manejo da Dor em Contextos de Baixa e Média Renda","Integração da Educação em Dor nos Currículos de Medicina, Enfermagem e Profissões da Saúde em Países de Baixa e Média Renda","Introdução ao Ano Global IASP 2025: Manejo da Dor, Pesquisa e Educação em Contextos de Baixa e Média Renda","Melhorando o Cuidado em Dor para Populações Culturalmente Diversas em Países de Alta Renda","Superando Barreiras para a Participação em Comunidades Globais de Dor por Pesquisadores e Profissionais de Saúde de Países de Baixa e Média Renda","Campanha da World Physical Therapy","Campanha da World Physical Therapy","Campanha da World Physical Therapy","Campanha da World Physical Therapy"],["MEDEIROS, D. L.; REIS, FELIPE J.J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J.J","REIS, FELIPE J.J.; GRUNINGER, B.","MEDEIROS, D. L.; REIS, FELIPE J.J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J.J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J.J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J J","MEDEIROS, D. L.; REIS, FELIPE J.J","MEDEIROS, D. L.; REIS, FELIPE J.J","MEDEIROS, D. L.; REIS, FELIPE J.J","REIS, FELIPE J.J.; GRUNINGER, B.","REIS, FELIPE J.J.; GRUNINGER, B.","Felipe J. J. Reis; GRUNINGER, B.","Felipe J. J. Reis; GRUNINGER, B."],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],["","","","","","","","","","","","","","","","","","","","",""],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Título<\/th>\n      <th>Autores<\/th>\n      <th>Veículo<\/th>\n      <th>DOI<\/th>\n      <th>Docente(s) do programa<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Título","targets":1},{"name":"Autores","targets":2},{"name":"Veículo","targets":3},{"name":"DOI","targets":4},{"name":"Docente(s) do programa","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes dos docentes, 2021–2028. Selo "revisar": autor e título separados por heurística.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="outro">
+          <div class="card-header">
+            <span>Outro</span>
+            <span class="badge text-bg-light fw-normal">7 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div id="htmlwidget-69f686d1bfad84fa8f5b" style="width:100%;height:auto;" class="datatables html-widget"></div>
+            <script type="application/json" data-for="htmlwidget-69f686d1bfad84fa8f5b">{"x":{"filter":"none","vertical":false,"extensions":["Buttons"],"data":[[2024,2024,2023,2023,2022,2022,2021],["Dor nociplástica: desafios e perspectivas futuras. Editorial. :Brazilian Journal of Pain","Educação em Neurociência da Dor para Crianças e Adolescentes: Perspectivas Atuais e Desafios. Editorial. :Revista Movimenta","Inteligência artificial e dor: oportunidades e desafios para pesquisa e prática clínica. Editorial","O ensino sobre dor além do conhecimento técnico: uma reflexão sobre soft skills para profissionais de saúde. Editorial. :Brazilian Journal of Pain","25 years of Brazilian physical therapy postgraduate education: Where we are and where we need to go.. Editorial. :Brazilian Journal of Physical Therapy","The Key Role of Lifestyle Factors in Perpetuating Chronic Pain: Towards Precision Pain Medicine. Editorial. :J Clin Med","Pain in COVID-19 patients: A call to action for physical therapists to provide pain management after an episode of COVID-19. Editorial. :Brazilian Journal of Physical Therapy"],["REIS, FELIPE J. J.; CHAVES, T. C.","REZENDE, JULIANA; EYKEN, E. B. V.; REIS, FELIPE J.J","REIS, FELIPE J.J.; NEVES, GABRIELA DE ASSIS; CARVALHO, MATHEUS BARTHOLAZZI LUGÃO DE","MENDES, LORRANE ALVES DA SILVA; OLIVEIRA, A. S.; REIS, FELIPE J.J","DA SILVA ROCHA PAZ, THIAGO; REIS, FELIPE J J; COSTA, L. O. P.; SARAGIOTTO, BRUNO T.","NIJS, JO; REIS, FELIPE J.J","BITTENCOURT, JULIANA V.; REIS, FELIPE J J; NOGUEIRA, L. A. C."],[null,null,null,null,null,null,null],["","","<a href=\"https://doi.org/10.5935/2595-0118.20230016-pt\" target=\"_blank\" rel=\"noopener\">10.5935/2595-0118.20230016-pt<\/a>","","<a href=\"https://doi.org/10.1016/j.bjpt.2021.06.005\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2021.06.005<\/a>","","<a href=\"https://doi.org/10.1016/j.bjpt.2021.06.003\" target=\"_blank\" rel=\"noopener\">10.1016/j.bjpt.2021.06.003<\/a>"],["Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis","Felipe José Jandre dos Reis"]],"container":"<table class=\"table table-hover table-sm\">\n  <thead>\n    <tr>\n      <th>Ano<\/th>\n      <th>Título<\/th>\n      <th>Autores<\/th>\n      <th>Veículo<\/th>\n      <th>DOI<\/th>\n      <th>Docente(s) do programa<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"dom":"Bfrtip","buttons":["copy","csv","excel"],"autoWidth":false,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"scrollX":true,"columnDefs":[{"className":"dt-right","targets":0},{"name":"Ano","targets":0},{"name":"Título","targets":1},{"name":"Autores","targets":2},{"name":"Veículo","targets":3},{"name":"DOI","targets":4},{"name":"Docente(s) do programa","targets":5}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Currículo Lattes dos docentes, 2021–2028. Selo "revisar": autor e título separados por heurística.
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
+      </div>
+    </div>
+    <footer class="rodape border-top mt-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <img class="ppg" src="img/logo_programa.png" alt="Logotipo do PPGCTIS"/>
+          <img src="img/logo_instituicao.png" alt="Logotipo do IFRJ"/>
+          <span class="ms-2">
+            PPGCTIS
+             · 
+            Instituto Federal do Rio de Janeiro (IFRJ)
+          </span>
+        </div>
+        <span>Dados do Currículo Lattes (CNPq), gerados em 10/12/2026. Confira sempre na fonte.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

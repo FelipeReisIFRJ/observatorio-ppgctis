@@ -1,0 +1,13 @@
+# Currículos brutos: têm endereço, telefone e data de nascimento. NUNCA versionar.
+data/raw/*
+!data/raw/.gitkeep
+tests/testthat/fixtures/*.pdf
+tests/testthat/fixtures/*.xml
+tests/testthat/fixtures/*.zip
+# Intermediários
+data/processed/
+_site/
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
