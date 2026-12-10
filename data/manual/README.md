@@ -8,4 +8,4 @@ agendas, infraestrutura, laboratorios, cursos, estrutura_curricular, processo_se
 calendarios, turmas, convenios, cooperacao, internacionalizacao, secretaria, coordenacao,
 encerrados, grupos_pesquisa, participantes_externos, egressos_destaque, engajamento,
 prestigio_periodico, representatividade, divulgacao, impacto_educacional, impacto_cientifico,
-impacto_tecnologico, impacto_sociocultural, autoavaliacao_2025_2028, bacharelado, premio_capes_tese.
+impacto_tecnologico, impacto_sociocultural, autoavaliacao_2025_2028, bacharelado.

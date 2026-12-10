@@ -10,6 +10,14 @@
 <script src="lib/bs3compat-0.6.1/transition.js"></script>
 <script src="lib/bs3compat-0.6.1/tabs.js"></script>
 <script src="lib/bs3compat-0.6.1/bs3compat.js"></script>
+<script src="lib/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="lib/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet" />
+<script src="lib/datatables-binding-0.31/datatables.js"></script>
+<link href="lib/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="lib/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet" />
+<script src="lib/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="lib/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet" />
+<script src="lib/crosstalk-1.2.1/js/crosstalk.min.js"></script>
 <link href="lib/htmltools-fill-0.5.7/fill.css" rel="stylesheet" />
 <script src="lib/bslib-component-js-0.6.1/components.min.js"></script>
 <script src="lib/bslib-component-js-0.6.1/web-components.min.js" type="module"></script>
@@ -59,6 +67,9 @@
                 <hr class="dropdown-divider"/>
               </li>
               <li>
+                <a class="dropdown-item" href="programa.html#missao-visao-e-valores">Missão, visão e valores</a>
+              </li>
+              <li>
                 <a class="dropdown-item" href="programa.html#area-de-avaliacao">Área de avaliação</a>
               </li>
               <li>
@@ -89,6 +100,12 @@
                 <a class="dropdown-item" href="programa.html#estrutura-curricular">Estrutura curricular</a>
               </li>
               <li>
+                <a class="dropdown-item" href="programa.html#itinerario-formativo">Itinerário formativo</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#orientacao-e-corpo-docente">Orientação e corpo docente</a>
+              </li>
+              <li>
                 <a class="dropdown-item" href="programa.html#processo-seletivo-para-ingresso">Processo seletivo para ingresso</a>
               </li>
               <li>
@@ -108,6 +125,9 @@
               </li>
               <li>
                 <a class="dropdown-item" href="programa.html#internacionalizacao">Internacionalização</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="programa.html#metas-do-programa">Metas do programa</a>
               </li>
             </ul>
           </li>
@@ -153,7 +173,7 @@
             </ul>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Teses e dissertações</a>
+            <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Dissertações</a>
             <ul class="dropdown-menu">
               <li>
                 <a class="dropdown-item fw-semibold" href="dissertacoes.html">Visão geral</a>
@@ -162,13 +182,10 @@
                 <hr class="dropdown-divider"/>
               </li>
               <li>
-                <a class="dropdown-item" href="dissertacoes.html#bancas-examinadoras">Bancas examinadoras</a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="dissertacoes.html#teses">Teses</a>
-              </li>
-              <li>
                 <a class="dropdown-item" href="dissertacoes.html#dissertacoes">Dissertações</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="dissertacoes.html#bancas-examinadoras">Bancas examinadoras</a>
               </li>
             </ul>
           </li>
@@ -401,9 +418,6 @@
                 <a class="dropdown-item" href="destaques.html#premios">Prêmios</a>
               </li>
               <li>
-                <a class="dropdown-item" href="destaques.html#premio-capes-de-tese">Prêmio CAPES de Tese</a>
-              </li>
-              <li>
                 <a class="dropdown-item" href="destaques.html#representatividade">Representatividade</a>
               </li>
               <li>
@@ -447,6 +461,9 @@
                 <hr class="dropdown-divider"/>
               </li>
               <li>
+                <a class="dropdown-item" href="autoavaliacao.html#politica-de-autoavaliacao">Política de autoavaliação</a>
+              </li>
+              <li>
                 <a class="dropdown-item" href="autoavaliacao.html#2025-2028">2025-2028</a>
               </li>
               <li>
@@ -484,6 +501,10 @@
       <div class="col-lg-3 d-none d-lg-block">
         <div class="card indice p-2">
           <div class="small text-uppercase text-body-secondary fw-semibold px-2 pt-1 pb-2">Nesta página</div>
+          <a href="#politica-de-autoavaliacao">
+            <span>Política de autoavaliação</span>
+            <span class="badge rounded-pill text-bg-primary">5</span>
+          </a>
           <a href="#2025-2028">
             <span>2025-2028</span>
             <span class="badge rounded-pill text-bg-light">–</span>
@@ -495,6 +516,26 @@
         </div>
       </div>
       <div class="col-lg-9">
+        <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="politica-de-autoavaliacao">
+          <div class="card-header">
+            <span>Política de autoavaliação</span>
+            <span class="badge text-bg-light fw-normal">5 registro(s)</span>
+          </div>
+          <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+            <div class="datatables html-widget html-fill-item" id="htmlwidget-8160e9a9cff5dcefc469" style="width:100%;height:auto;"></div>
+            <script type="application/json" data-for="htmlwidget-8160e9a9cff5dcefc469">{"x":{"filter":"none","vertical":false,"data":[["Comissão de autoavaliação (CPA)","1. Formação discente","2. Qualificação docente e técnica","3. Gestão do programa","4. Relações interpessoais"],["Coordenação, dois docentes orientadores, um técnico, um discente ativo e um egresso (este a partir do 2º ano do programa). Renovada a cada 3 anos. Escuta por assembleias, reuniões e diálogo permanente.","Infraestrutura; prazos de projetos, relatórios, produtos e dissertações; desempenho e qualidade das disciplinas; qualidade das dissertações e produtos; evasão; impacto do mestrado na vida profissional dos egressos.","Orientandos por docente permanente no quadriênio; tempo médio de defesa; artigos e produtos técnicos por discente e por docente ao ano; capacitação em ferramentas digitais; engajamento em disciplinas e comissões; questionários de autoavaliação do corpo técnico.","Distribuição dos projetos entre as linhas; ocupação das cotas raciais e de baixa renda; monitoramento da formação discente; mapeamento das colaborações nacionais e internacionais; melhorias no processo seletivo.","Sociabilidade e sentimento de si nas relações com os pares, avaliados por questionários."]],"container":"<table class=\"table table-sm\">\n  <thead>\n    <tr>\n      <th>Eixo<\/th>\n      <th>Descrição<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","pageLength":100,"language":{"search":"Buscar:","lengthMenu":"Mostrar _MENU_","info":"_START_–_END_ de _TOTAL_","infoEmpty":"Nenhum registro","zeroRecords":"Nada encontrado","infoFiltered":"(filtrado de _MAX_)","paginate":{"first":"Primeira","last":"Última","next":"›","previous":"‹"},"buttons":{"csv":"CSV","excel":"Excel","copy":"Copiar"}},"columnDefs":[{"name":"Eixo","targets":0},{"name":"Descrição","targets":1}],"order":[],"autoWidth":false,"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+            <div class="fonte">
+              <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+               
+              Proposta enviada à CAPES (APCN, rev. 07/06/2023) (preenchimento manual).
+            </div>
+          </div>
+          <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+            <template>Expand</template>
+            <span class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></span>
+          </bslib-tooltip>
+          <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+        </div>
         <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container secao-card mb-4" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5" id="2025-2028">
           <div class="card-header">
             <span>2025-2028</span>

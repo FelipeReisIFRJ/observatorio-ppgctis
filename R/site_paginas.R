@@ -75,7 +75,7 @@ r_docentes <- function(dados) {
 
 r_linhas <- function(dados) {
   arq <- file.path(dados$config$pastas$manual, "linhas_pesquisa.csv")
-  if (file.exists(arq)) return(sec_manual("linhas_pesquisa", "Regimento do programa")(dados))
+  if (file.exists(arq)) return(sec_manual("linhas_pesquisa", "Projeto Pedagógico do Curso (PPC)")(dados))
   r_tabela(dados$linhas_pesquisa, c("linha", "objetivos", "docente"), c("Linha", "Objetivos", "Docente"),
            "Linhas declaradas no Lattes de cada docente.",
            nota = aviso("Estas são as linhas <b>de cada docente</b>, não as linhas oficiais do programa. Para mostrar as oficiais, crie <code>data/manual/linhas_pesquisa.csv</code>.", "warning", "triangle-exclamation"))
@@ -134,27 +134,31 @@ definir_paginas <- function() {
   list(
     list(arquivo = "programa.html", titulo = "Programa", icone = "building-columns",
          descricao = "Estrutura, linhas, projetos e financiamento.", secoes = list(
-      secao("Área de avaliação", M("area_avaliacao", "Plataforma Sucupira / documento de área CAPES")),
-      secao("Área de concentração", M("area_concentracao", "Regimento do programa")),
+      secao("Missão, visão e valores", M("missao_visao", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Área de avaliação", M("area_avaliacao", "Projeto Pedagógico do Curso (PPC)")),
+      secao("Área de concentração", M("area_concentracao", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Linhas de pesquisa", r_linhas),
       secao("Projetos de pesquisa", r_projetos("pesquisa")),
-      secao("Agendas de pesquisa", M("agendas", "Planejamento estratégico do programa")),
+      secao("Agendas de pesquisa", M("agendas", "Projeto Pedagógico do Curso (PPC)")),
       secao("Financiadores", r_financiadores),
-      secao("Infraestrutura", M("infraestrutura", "Secretaria do programa")),
-      secao("Laboratórios de pesquisa", M("laboratorios", "Secretaria do programa")),
-      secao("Cursos", M("cursos", "Secretaria do programa")),
-      secao("Estrutura curricular", M("estrutura_curricular", "Projeto pedagógico do curso")),
-      secao("Processo seletivo para ingresso", M("processo_seletivo", "Editais do programa")),
+      secao("Infraestrutura", M("infraestrutura", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Laboratórios de pesquisa", M("laboratorios", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Cursos", M("cursos", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Estrutura curricular", M("estrutura_curricular", "Projeto Pedagógico do Curso (PPC) e APCN 2023 (códigos)")),
+      secao("Itinerário formativo", M("itinerario_formativo", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Orientação e corpo docente", M("orientacao_normas", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
+      secao("Processo seletivo para ingresso", M("processo_seletivo", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Bolsas de estudo", M("bolsas", "Secretaria / agências de fomento")),
       secao("Calendários", M("calendarios", "Secretaria do programa")),
       secao("Turmas", M("turmas", "Plataforma Sucupira (coleta: discentes)")),
       secao("Convênios institucionais", M("convenios", "Pró-reitoria / secretaria")),
-      secao("Cooperação entre instituições", M("cooperacao", "Secretaria do programa")),
-      secao("Internacionalização", M("internacionalizacao", "Secretaria do programa")))),
+      secao("Cooperação entre instituições", M("cooperacao", "Informação da coordenação do programa")),
+      secao("Internacionalização", M("internacionalizacao", "Informação da coordenação do programa")),
+      secao("Metas do programa", M("metas", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")))),
     list(arquivo = "pessoas.html", titulo = "Pessoas", icone = "users",
          descricao = "Docentes, discentes, egressos e grupos.", secoes = list(
-      secao("Secretaria", M("secretaria", "Secretaria do programa")),
-      secao("Coordenação", M("coordenacao", "Portaria de designação")),
+      secao("Secretaria", M("secretaria", "Projeto Pedagógico do Curso (PPC)")),
+      secao("Coordenação", M("coordenacao", "Projeto Pedagógico do Curso (PPC)")),
       secao("Docentes", r_docentes),
       secao("Pós-doutorandos", sec_orientacoes("pos_doutorado")),
       secao("Discentes", sec_orientacoes("mestrado", "em andamento")),
@@ -163,11 +167,10 @@ definir_paginas <- function() {
       secao("Bacharelado", M("bacharelado", "Coordenação do curso de graduação vinculado")),
       secao("Grupos de pesquisa", M("grupos_pesquisa", "Diretório dos Grupos de Pesquisa do CNPq (DGP)")),
       secao("Participantes externos", M("participantes_externos", "Plataforma Sucupira")))),
-    list(arquivo = "dissertacoes.html", titulo = "Teses e dissertações", menu = "Teses e dissertações", icone = "graduation-cap",
-         descricao = "Bancas, teses e dissertações do programa.", secoes = list(
-      secao("Bancas examinadoras", r_bancas("trabalho")),
-      secao("Teses", sec_orientacoes("doutorado")),
-      secao("Dissertações", sec_orientacoes("mestrado")))),
+    list(arquivo = "dissertacoes.html", titulo = "Dissertações", menu = "Dissertações", icone = "graduation-cap",
+         descricao = "Dissertações de mestrado e bancas examinadoras do programa.", secoes = list(
+      secao("Dissertações", sec_orientacoes("mestrado")),
+      secao("Bancas examinadoras", r_bancas("trabalho")))),
     list(arquivo = "bibliografica.html", titulo = "Bibliográfica", icone = "book-open",
          descricao = "Artigos, livros, anais e traduções.", secoes = list(
       secao("Artigo em jornal ou revista", sec_producao("artigo_jornal_revista")),
@@ -221,7 +224,6 @@ definir_paginas <- function() {
       secao("Produção: Citações", r_simples("citacoes", c("docente", "base", "trabalhos", "citacoes", "fator_h"), c("Docente", "Base", "Trabalhos", "Citações", "Índice H"), "Valores declarados no Lattes, não consultados nas bases.")),
       secao("Produção: Prestígio do periódico", M("prestigio_periodico", "Qualis/JCR/SJR por ISSN (o Lattes não traz o estrato)")),
       secao("Prêmios", r_simples("premios", c("ano", "descricao", "docente"), c("Ano", "Prêmio ou título", "Docente"), "Currículo Lattes (todos os anos).", "ano")),
-      secao("Prêmio CAPES de Tese", M("premio_capes_tese", "Resultado do Prêmio CAPES de Tese")),
       secao("Representatividade", M("representatividade", "Curadoria do programa")),
       secao("Divulgação científica", r_divulgacao))),
     list(arquivo = "impactos.html", titulo = "Impactos", icone = "seedling",
@@ -233,6 +235,7 @@ definir_paginas <- function() {
       secao("Ações durante a pandemia", M("acoes_pandemia", "Relatórios do programa")))),
     list(arquivo = "autoavaliacao.html", titulo = "Autoavaliação", icone = "clipboard-check",
          descricao = "Ciclos de autoavaliação e relatórios.", secoes = list(
+      secao("Política de autoavaliação", M("autoavaliacao_politica", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("2025-2028", M("autoavaliacao_2025_2028", "Coleta CAPES e instrumentos de autoavaliação")),
       secao("2021-2024", M("autoavaliacao_2021_2024", "Coleta CAPES e instrumentos de autoavaliação")))),
     list(arquivo = "atualizacao.html", titulo = "Atualização", icone = "rotate", sem_menu = TRUE,
