@@ -26,7 +26,8 @@ validar_esquema <- function(x) {
 ler_lattes <- function(path) {
   ext <- tolower(tools::file_ext(path))
   switch(ext,
-    pdf = ler_lattes_pdf(path),
+    pdf = if (eh_formato_web(path)) ler_lattes_web(path) else ler_lattes_pdf(path),
+    txt = ler_lattes_web(path),
     xml = ler_lattes_xml(path),
     zip = ler_lattes_xml(path),
     stop("Formato não suportado: ", ext)
@@ -38,7 +39,7 @@ ler_lattes <- function(path) {
 # atualização mais recente; empate -> XML, depois o PDF com mais itens. O inventário fica em
 # $arquivos, para a página "Atualização" mostrar o que foi usado e descartado.
 ler_pasta_lattes <- function(dir) {
-  arqs <- list.files(dir, pattern = "\\.(pdf|xml|zip)$", full.names = TRUE, ignore.case = TRUE)
+  arqs <- list.files(dir, pattern = "\\.(pdf|xml|zip|txt)$", full.names = TRUE, ignore.case = TRUE)
   if (!length(arqs)) stop("Nenhum currículo em ", dir)
   cvs <- lapply(arqs, function(a) {
     tryCatch(ler_lattes(a), error = function(e) {

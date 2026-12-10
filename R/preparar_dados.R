@@ -20,6 +20,9 @@ preparar_dados <- function(cfg) {
   # marca divulgação antes de deduplicar (o mesmo item aparece em 2 blocos)
   chave_div <- paste(prod$ano, normalizar_titulo(prod$titulo))
   div <- unique(chave_div[prod$divulgacao])
+  # a cópia em "Educação e Popularização" só fica se o item não existir em
+  # outro bloco (no .txt copiado a seção dela pode vir trocada)
+  prod <- prod[!(prod$divulgacao & chave_div %in% chave_div[!prod$divulgacao]), ]
   prod <- deduplicar_producao(prod)
   prod$divulgacao <- paste(prod$ano, normalizar_titulo(prod$titulo)) %in% div
   p <- cfg$periodo
@@ -32,8 +35,11 @@ preparar_dados <- function(cfg) {
   if (nrow(ori)) {
     ori <- cbind(ori, classificar_orientacao(ori$secao))
     ori$situacao <- ifelse(grepl("andamento", ori$grupo), "em andamento", "concluída")
+    na_inst <- grepl(cfg$programa$filtro_instituicao, ori$instituicao, perl = TRUE)
     ori$do_programa <- grepl(cfg$programa$filtro_curso, ori$curso, perl = TRUE) |
-      (ori$nivel == "pos_doutorado" & grepl(cfg$programa$filtro_instituicao, ori$instituicao, perl = TRUE))
+      (!is.null(cfg$programa$filtro_curso_curto) & na_inst &
+         grepl(cfg$programa$filtro_curso_curto %||% "^$", ori$curso, perl = TRUE)) |
+      (ori$nivel == "pos_doutorado" & na_inst)
     ori$do_programa[is.na(ori$do_programa)] <- FALSE
     dados$orientacoes <- ori
   }

@@ -4,7 +4,8 @@ Site estático no formato do Observatório CTIS, gerado inteiramente em R (`bsli
 com dados extraídos dos currículos Lattes (PDF ou XML).
 
 ## Atualizar o site
-1. Coloque os currículos em `data/raw/` (PDF da opção "Imprimir currículo" ou XML/ZIP exportado).
+1. Coloque os currículos em `data/raw/`: PDF da opção "Imprimir currículo", XML/ZIP exportado, ou PDF/.txt
+   da página pública (buscatextual). O formato é detectado pelo conteúdo.
    O nome do arquivo não importa; o Lattes ID é lido do conteúdo. Se houver mais de um arquivo do mesmo docente,
    vale o de atualização mais recente (empate: XML).
 2. `Rscript build.R`
@@ -17,7 +18,8 @@ O procedimento para os docentes imprimirem o PDF sem filtro está na própria p�
 build.R                 ponto de entrada (lê, prepara, gera o site)
 config.R                programa, período, prazos, pastas, cores
 R/utils_texto.R         limpeza de texto, separação autor/título
-R/lattes_pdf.R          leitor do PDF (inclui seções que o template não cobre)
+R/lattes_pdf.R          leitor do PDF "Imprimir currículo" (inclui seções que o template não cobre)
+R/lattes_web.R          leitor da página pública (PDF salvo pelo navegador ou .txt copiado)
 R/lattes_xml.R          leitor do XML (mesmo esquema; ainda não validado com XML real)
 R/lattes_read.R         escolhe o leitor; versão mais recente por docente
 R/atualizacao.R         completude: itens listados x "Totais de produção" do CV

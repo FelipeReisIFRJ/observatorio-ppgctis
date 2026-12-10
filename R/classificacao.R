@@ -39,7 +39,7 @@ regras_producao <- c(
   manutencao_obra_artistica = "obra art[ií]stica|MANUTENCAO-DE-OBRA",
   organizacao_evento        = "Organiza[cç][aã]o de evento|ORGANIZACAO-DE-EVENTO",
   desenv_material           = "material did[aá]tico|MATERIAL-DIDATICO",
-  desenv_aplicativo         = "Software|[Pp]rogramas? de computador|SOFTWARE",
+  desenv_aplicativo         = "Software|(?i:programas? de computador)|SOFTWARE",
   desenv_tecnica            = "Processos ou t[eé]cnicas|PROCESSOS-OU-TECNICAS",
   desenv_produto            = "Produtos? tecnol|PRODUTO-TECNOLOGICO",
   patente                   = "^Patente|^Marca|Marca registrada|Desenho industrial|PATENTE|MARCA",
@@ -106,7 +106,11 @@ destinos_cobertura <- c(
   "^Outras informações" = "Atuação docente > Outras informações",
   "Iniciação científica" = "Atuação docente > Iniciação científica",
   "conclusão de curso de graduação" = "Atuação docente > TCC de graduação",
-  "Dissertações de mestrado|Teses de doutorado" = "Teses e dissertações (programa) / Atuação docente > Outros programas",
+  "Dissertaç(ões|ão) de mestrado|Teses? de doutorado" = "Teses e dissertações (programa) / Atuação docente > Outros programas",
+  "Orientações de outra natureza" = "Atuação docente > Outras orientações",
+  "^Membro de comitê de assessoramento" = "Atuação docente > Comitês de assessoramento",
+  "^Revisor de projeto de fomento" = "Atuação docente > Revisão de projetos de fomento",
+  "^Pós-doutorado" = "Não exibido (formação de pós-doutorado do docente)",
   "pós-doutorado" = "Pessoas > Pós-doutorandos",
   "Especialização|aperfeiçoamento" = "Atuação docente > Outros programas"
 )

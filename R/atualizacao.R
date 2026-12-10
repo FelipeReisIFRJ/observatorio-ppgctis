@@ -50,9 +50,15 @@ status_curriculos <- function(dados, periodo_inicio, dias_desatualizado) {
     c_i <- comp[comp$lattes_id == id, ]
     anos <- if (nrow(art)) art$ano[art$lattes_id == id] else integer()
     menor <- if (length(anos)) min(anos, na.rm = TRUE) else NA
-    completo <- all(c_i$ok)
+    completo <- all(c_i$ok)  # sem Totais (página pública) fica TRUE; o status abaixo trata
     fonte_xml <- identical(doc$fonte[i], "xml")
+    fonte_web <- identical(doc$fonte[i], "web")
+    dg <- dados$diagnostico
+    dg <- if (!is.null(dg) && nrow(dg)) dg[dg$lattes_id == id, ] else dg
+    saltos <- if (fonte_web && !is.null(dg) && "orfaos" %in% names(dg)) max(c(0, dg$orfaos), na.rm = TRUE) else 0
     status <- if (fonte_xml) "completo (XML)"
+      else if (fonte_web && saltos == 0) "completo (página pública)"
+      else if (fonte_web) "página pública: revisar numeração"
       else if (completo) "completo"
       else if (!is.na(menor) && menor <= periodo_inicio) "filtrado, cobre o período"
       else "incompleto para o período"

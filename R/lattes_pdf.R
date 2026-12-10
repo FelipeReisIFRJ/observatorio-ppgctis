@@ -327,6 +327,15 @@ parse_vinculo_periodico <- function(seg, bloco) {
              periodico = squish(sub(rx, "\\3", tx)), stringsAsFactors = FALSE)
 }
 
+# "Membro de comitê de assessoramento" / "Revisor de projeto de fomento":
+# "2018 - 2024   Agência de fomento: INEP"
+parse_vinculo_fomento <- function(seg, bloco) {
+  df <- parse_vinculo_periodico(seg, bloco)
+  names(df)[names(df) == "periodico"] <- "agencia"
+  df$agencia <- squish(sub("^Agência de fomento:\\s*", "", df$agencia))
+  df
+}
+
 parse_areas_atuacao <- function(seg) {
   tx <- linhas_do_bloco(seg, "Áreas de atuação")
   ini <- grep("^\\d{1,2}\\.\\s+", tx)
@@ -463,6 +472,8 @@ ler_lattes_pdf <- function(path) {
     citacoes = add_id(parse_citacoes(linhas)),
     revisor_periodico = add_id(parse_vinculo_periodico(seg, "Revisor de periódico")),
     corpo_editorial = add_id(parse_vinculo_periodico(seg, "Membro de corpo editorial")),
+    comite_assessoramento = add_id(parse_vinculo_fomento(seg, "Membro de comitê de assessoramento")),
+    revisor_fomento = add_id(parse_vinculo_fomento(seg, "Revisor de projeto de fomento")),
     areas_atuacao = add_id(parse_areas_atuacao(seg)),
     idiomas = add_id(parse_idiomas(seg)),
     formacao_complementar = add_id(parse_formacao_complementar(seg)),

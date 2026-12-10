@@ -6,8 +6,11 @@ config <- list(
     instituicao = "Instituto Federal do Rio de Janeiro (IFRJ)",
     nivel = "Mestrado Profissional",
     # Regex que reconhece orientações DESTE programa (campo curso do Lattes)
-    filtro_curso = "Ci[eê]ncia,? Tecnologia e Inova[cç][aã]o em Sa[uú]de",
-    filtro_instituicao = "Instituto Federal de Educa[cç][aã]o, Ci[eê]ncia e Tecnologia do Rio de Janeiro|IFRJ"
+    # curso: aceita "Ciência,Tecnologia" e nome truncado sem "em Saúde";
+    # o nome curto só conta se a instituição for o IFRJ (ver preparar_dados)
+    filtro_curso = "Ci[eê]ncia,?\\s*Tecnologia e Inova[cç][aã]o em Sa[uú]de",
+    filtro_curso_curto = "Ci[eê]ncia,?\\s*Tecnologia e Inova[cç][aã]o",
+    filtro_instituicao = "Instituto F\\w*deral de Educa[cç][aã]o, Ci[eê]ncia e Tecnologia do Rio de Janeiro|IFRJ"
   ),
   # Período das abas de produção (anos inclusive). NULL = sem filtro.
   periodo = list(inicio = 2021, fim = 2028),

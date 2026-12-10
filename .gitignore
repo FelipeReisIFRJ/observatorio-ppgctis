@@ -4,6 +4,7 @@ data/raw/*
 tests/testthat/fixtures/*.pdf
 tests/testthat/fixtures/*.xml
 tests/testthat/fixtures/*.zip
+tests/testthat/fixtures/*.txt
 # Intermediários
 data/processed/
 _site/

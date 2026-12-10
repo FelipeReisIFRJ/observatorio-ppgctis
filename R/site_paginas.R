@@ -200,12 +200,15 @@ definir_paginas <- function() {
       secao("Iniciação científica", sec_orientacoes("iniciacao_cientifica", so_programa = FALSE), novo = TRUE),
       secao("TCC de graduação", sec_orientacoes("tcc", so_programa = FALSE), novo = TRUE),
       secao("Orientações em outros programas", sec_orientacoes(c("mestrado", "doutorado", "especializacao"), so_programa = FALSE, fora_do_programa = TRUE), novo = TRUE),
+      secao("Outras orientações", sec_orientacoes("outra", so_programa = FALSE), novo = TRUE),
       secao("Projetos de extensão", r_projetos("extensão"), novo = TRUE),
       secao("Projetos de desenvolvimento tecnológico", r_projetos("desenvolvimento"), novo = TRUE),
       secao("Participação em eventos", r_eventos, novo = TRUE),
       secao("Comissões julgadoras", r_bancas("comissao"), novo = TRUE),
       secao("Revisão de periódicos", r_simples("revisor_periodico", c("periodico", "inicio", "docente"), c("Periódico", "Desde", "Docente"), "Currículo Lattes.", "inicio"), novo = TRUE),
       secao("Corpo editorial", r_simples("corpo_editorial", c("periodico", "inicio", "docente"), c("Periódico", "Desde", "Docente"), "Currículo Lattes.", "inicio"), novo = TRUE),
+      secao("Comitês de assessoramento", r_simples("comite_assessoramento", c("agencia", "inicio", "fim", "docente"), c("Agência de fomento", "Início", "Fim", "Docente"), "Currículo Lattes.", "inicio"), novo = TRUE),
+      secao("Revisão de projetos de fomento", r_simples("revisor_fomento", c("agencia", "inicio", "fim", "docente"), c("Agência de fomento", "Início", "Fim", "Docente"), "Currículo Lattes.", "inicio"), novo = TRUE),
       secao("Atuação profissional", r_simples("atuacao", c("instituicao", "vinculo", "enquadramento", "inicio", "fim", "docente"), c("Instituição", "Vínculo", "Função", "Início", "Fim", "Docente"), "Currículo Lattes.", "inicio"), novo = TRUE),
       secao("Formação complementar", r_simples("formacao_complementar", c("ano", "curso", "instituicao", "docente"), c("Ano", "Curso", "Instituição", "Docente"), "Currículo Lattes.", "ano"), novo = TRUE),
       secao("Áreas de atuação", r_simples("areas_atuacao", c("area", "docente"), c("Área", "Docente"), "Currículo Lattes."), novo = TRUE),
@@ -249,15 +252,19 @@ definir_paginas <- function() {
 r_status <- function(dados) {
   s <- dados$status
   cor <- c("completo" = "success", "completo (XML)" = "success",
+           "completo (página pública)" = "success", "página pública: revisar numeração" = "warning",
            "filtrado, cobre o período" = "warning", "incompleto para o período" = "danger")
   s$status_fmt <- badge(s$status, cor[s$status])
   s$atual_fmt <- ifelse(s$desatualizado, badge(format(s$atualizacao, "%d/%m/%Y"), "warning"), format(s$atualizacao, "%d/%m/%Y"))
-  nota <- if (any(s$status != "completo" & s$status != "completo (XML)")) aviso(
+  web <- if (any(grepl("página pública", s$status))) aviso(
+    "<b>Página pública</b> (PDF salvo de buscatextual.cnpq.br ou texto copiado dela): esse formato não traz o bloco \"Totais de produção\", então a conferência é pela numeração de cada seção (1, 2, 3... sem saltos). Só aparecem os dados que o docente marcou como públicos. Para conferência pelos Totais, use \"Imprimir currículo\" ou o XML.",
+    "info", "circle-info")
+  nota <- if (any(!grepl("^completo", s$status))) aviso(
     "<b>PDF filtrado</b>: a lista de produções tem menos itens que o bloco \"Totais de produção\" do próprio CV. A impressão do Lattes aplica o filtro de período à lista, mas não aos totais. \"Cobre o período\" significa que a produção mais antiga listada é anterior ou igual ao início do período do site; mesmo assim, peça o PDF sem filtro (ver \"Como atualizar\").",
     "warning", "triangle-exclamation")
   r_tabela(s, c("nome", "status_fmt", "atual_fmt", "producao_mais_antiga", "faltando"),
            c("Docente", "Status", "Atualização do CV", "Produção mais antiga listada", "Listados × totais do CV"),
-           "Comparação entre itens listados e o bloco \"Totais de produção\" de cada CV.", nota = nota)
+           "Comparação entre itens listados e o bloco \"Totais de produção\" de cada CV.", nota = tagList(web, nota))
 }
 
 r_completude <- function(dados) {
@@ -286,6 +293,7 @@ r_procedimento <- function(dados) {
     "<li>Colocar os PDFs em <code>data/raw/</code>. O nome do arquivo não importa: o Lattes ID é lido do conteúdo. Se houver dois arquivos do mesmo docente, vale o de atualização mais recente.</li>",
     "<li>Rodar <code>Rscript build.R</code>.</li>",
     "<li>Abrir esta página e conferir: status <b>completo</b> para todos, nenhuma seção <b>NÃO EXIBIDO</b> em Cobertura e itens com selo <b>revisar</b>.</li></ol>",
+    "<p class='mb-2'>Também é aceito o PDF da <b>página pública</b> do currículo (buscatextual.cnpq.br, salvo pelo navegador) ou o texto copiado dela (.txt). Esse formato não tem o bloco \"Totais de produção\": a conferência é feita pela numeração das seções e só aparecem os dados que o docente marcou como públicos. Prefira o PDF ao .txt: no texto copiado alguns cabeçalhos saem fora do lugar e a seção de poucos itens pode ser trocada.</p>",
     "<p class='mb-0'>Alternativa mais confiável: o XML do Lattes (Exportar > XML). Basta pôr o .zip ou .xml na mesma pasta; para o mesmo docente e a mesma data, o XML tem prioridade.</p>")))
 }
 
