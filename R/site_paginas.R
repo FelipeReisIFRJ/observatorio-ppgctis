@@ -100,11 +100,12 @@ r_linhas <- function(dados) {
 }
 
 # Lista de links mantida em data/manual/<id>.csv (colunas por posição: título, link, descrição).
-r_links <- function(id, origem) function(dados) {
+r_links <- function(id, origem, grupo = NULL) function(dados) {
   arq <- file.path(dados$config$pastas$manual, paste0(id, ".csv"))
   if (!file.exists(arq)) return(sec_manual(id, origem)(dados))
   df <- utils::read.csv(arq, encoding = "UTF-8", check.names = FALSE, colClasses = "character")
   names(df)[1:3] <- c("titulo", "link", "descricao")
+  if (!is.null(grupo)) df <- df[df[["Grupo"]] %in% grupo, , drop = FALSE]
   df <- df[grepl("^https://", df$link), , drop = FALSE]
   if (!nrow(df)) return(sec_manual(id, origem)(dados))
   itens <- lapply(seq_len(nrow(df)), function(i)
@@ -275,8 +276,11 @@ definir_paginas <- function() {
       secao("Instrumentos de autoavaliação", r_links("autoavaliacao_instrumentos", "Coordenação do programa")),
       secao("Relatórios anuais de autoavaliação", M("autoavaliacao_relatorios", "Relatórios anuais de autoavaliação do programa")))),
     list(arquivo = "links.html", titulo = "Links", icone = "link",
-         descricao = "Endereços úteis do programa e das bases de dados.", secoes = list(
-      secao("Links", r_links("links", "Coordenação do programa")))),
+         descricao = "Sites institucionais, formulários, autoavaliação e redes sociais.", secoes = list(
+      secao("Sites institucionais", r_links("links", "Coordenação do programa", "Sites institucionais")),
+      secao("Formulários", r_links("links", "Coordenação do programa", "Formulários")),
+      secao("Autoavaliação", r_links("links", "Coordenação do programa", "Autoavaliação")),
+      secao("Redes sociais", r_links("links", "Coordenação do programa", "Redes sociais")))),
     list(arquivo = "atualizacao.html", titulo = "Atualização", icone = "rotate", sem_menu = TRUE,
          descricao = "Status dos currículos, completude e cobertura do Lattes.", secoes = list(
       secao("Status dos currículos", r_status),
