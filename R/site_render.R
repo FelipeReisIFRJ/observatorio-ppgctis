@@ -38,9 +38,7 @@ render_inicio <- function(paginas, dados) {
   tagList(
     div(class = "hero",
       div(class = "sobre", cfg$programa$instituicao, " · ", cfg$programa$nivel),
-      h1(cfg$programa$nome),
-      p(sprintf("Indicadores extraídos do Currículo Lattes de %d docente(s), período %s–%s.",
-                nrow(dados$docente), cfg$periodo$inicio, cfg$periodo$fim))),
+      h1(cfg$programa$nome)),
     div(class = "row g-3",
       div(class = "col-6 col-lg-3", stat(sum(p$aba == "artigo_periodico"), "Artigos em periódicos", "newspaper", "#1e7a3c")),
       div(class = "col-6 col-lg-3", stat(sum(p$grupo == "tecnica"), "Produções técnicas", "screwdriver-wrench", "#c07a12")),
