@@ -272,9 +272,9 @@ definir_paginas <- function() {
       secao("Ações durante a pandemia", M("acoes_pandemia", "Relatórios do programa")))),
     list(arquivo = "autoavaliacao.html", titulo = "Autoavaliação", icone = "clipboard-check",
          descricao = "Política de autoavaliação e relatórios anuais.", secoes = list(
-      secao("Política de autoavaliação", M("autoavaliacao_politica", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Instrumentos de autoavaliação", r_links("links", "Coordenação do programa", "Autoavaliação")),
-      secao("Relatórios anuais de autoavaliação", r_links("autoavaliacao_relatorios", "Coordenação do programa")))),
+      secao("Relatórios anuais de autoavaliação", r_links("autoavaliacao_relatorios", "Coordenação do programa")),
+      secao("Política de autoavaliação", M("autoavaliacao_politica", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")))),
     list(arquivo = "links.html", titulo = "Links", icone = "link",
          descricao = "Sites institucionais, formulários, autoavaliação e redes sociais.", secoes = list(
       secao("Sites institucionais", r_links("links", "Coordenação do programa", "Sites institucionais")),
