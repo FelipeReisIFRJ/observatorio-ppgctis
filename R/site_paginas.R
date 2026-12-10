@@ -135,7 +135,7 @@ definir_paginas <- function() {
     list(arquivo = "programa.html", titulo = "Programa", icone = "building-columns",
          descricao = "Estrutura, linhas, projetos e financiamento.", secoes = list(
       secao("Missão, visão e valores", M("missao_visao", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
-      secao("Área de avaliação", M("area_avaliacao", "Projeto Pedagógico do Curso (PPC)")),
+      secao("Dados básicos do programa", M("area_avaliacao", "Plataforma Sucupira (CAPES), dados básicos do programa")),
       secao("Área de concentração", M("area_concentracao", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Linhas de pesquisa", r_linhas),
       secao("Projetos de pesquisa", r_projetos("pesquisa")),
